@@ -4,7 +4,10 @@ Todo lo que no aparece en esta lista es trabajo propio: Copyright (c) 2026 Claud
 
 ## Código y recursos de terceros que usa la página
 
-Se cargan desde su CDN oficial y no se modifican.
+Se guardan copias sin modificar dentro del repositorio, cada una con su archivo de licencia:
+`vendor/three/`, `vendor/motion/` y `assets/fuentes/`. Las fuentes vienen de los paquetes de
+[Fontsource](https://fontsource.org) (solo el subconjunto latino, en formato woff2).
+`vendor/motion/index.js` es un archivo propio de tres líneas que expone Motion como módulo.
 
 | Recurso | Uso | Licencia | Fuente |
 |---|---|---|---|

@@ -1,34 +1,20 @@
 // Portafolio · lógica principal.
 // El contenido sale de data/portafolio.json: para agregar proyectos o habilidades, edita ese archivo.
 import { dibujarCartel, prepararFuentes } from './carteles.js';
+import { esc, urlSegura } from './utilidades.js';
+import {
+  ICONO, usa, htmlTarjeta, htmlFiltros, htmlLeyenda, htmlBento, htmlCinta,
+  cifras, htmlEstudios, htmlContacto, iniciales
+} from './plantillas.js';
+import { abrirDialogo, cerrarDialogo } from './dialogo.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const reducir = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const tactil = window.matchMedia('(hover: none)').matches;
 const SUAVE = [0.22, 1, 0.36, 1];
 
-const ICONO = {
-  flecha: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>',
-  codigo: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>',
-  cubo: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></svg>',
-  cerrar: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>'
-};
-
 let M = null; // librería Motion (animaciones)
-
-// ---------- utilidades de color ----------
-function rgb(hex) {
-  const n = parseInt(String(hex || '#8B3FD9').replace('#', ''), 16);
-  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
-}
-const mezcla = (hex, a, conBlanco = true) => {
-  const [r, g, b] = rgb(hex);
-  const f = c => Math.round(conBlanco ? c + (255 - c) * a : c * (1 - a));
-  return `rgb(${f(r)}, ${f(g)}, ${f(b)})`;
-};
-const clave = s => String(s || '').trim().toLowerCase();
 
 // ---------- carga ----------
 async function cargarMotion() {
@@ -55,22 +41,11 @@ function pintarPerfil(perfil) {
     if (v) el.textContent = v;
   });
   document.title = `${perfil.nombre} · Portafolio`;
-  const iniciales = perfil.nombre.split(/\s+/).filter(Boolean).map(w => w[0]).filter(c => /[A-ZÁÉÍÓÚÑ]/.test(c));
-  $('.marca-logo').textContent = (iniciales[0] || '') + (iniciales[iniciales.length - 1] || '');
+  $('.marca-logo').textContent = iniciales(perfil.nombre);
   const gh = (perfil.enlaces || []).find(e => /github/i.test(e.nombre));
-  if (gh) $('#enlace-github').href = gh.url;
-
-  $('#estudios').innerHTML = (perfil.estudios || []).map(e => `
-    <div class="estudio">
-      ${e.estado ? `<span class="est-estado">${esc(e.estado)}</span>` : ''}
-      <h3>${esc(e.titulo)}</h3>
-      <p class="est-lugar">${esc(e.lugar)}</p>
-    </div>`).join('');
-
-  const enlaces = [...(perfil.enlaces || [])];
-  const botones = enlaces.map(e => `<a class="boton boton-borde iman" href="${esc(e.url)}" target="_blank" rel="noopener"><span>${esc(e.nombre)}</span>${ICONO.flecha}</a>`);
-  if (perfil.correo) botones.unshift(`<a class="boton boton-lleno iman" href="mailto:${esc(perfil.correo)}"><span>Escríbeme</span>${ICONO.flecha}</a>`);
-  $('#contacto-enlaces').innerHTML = botones.join('');
+  if (gh && urlSegura(gh.url)) $('#enlace-github').href = urlSegura(gh.url);
+  $('#estudios').innerHTML = htmlEstudios(perfil);
+  $('#contacto-enlaces').innerHTML = htmlContacto(perfil);
   $('#anio').textContent = new Date().getFullYear();
 }
 
@@ -78,69 +53,32 @@ function pintarPerfil(perfil) {
 const filtro = { tipo: 'todos', valor: '' };
 let proyectos = [];
 
-function tarjeta(p) {
-  const art = document.createElement('article');
-  art.className = 'tarjeta' + (p.destacado ? ' destacada' : '');
-  art.dataset.id = p.id;
-  art.style.setProperty('--c', p.color || '#8B3FD9');
-  art.style.setProperty('--c-claro', mezcla(p.color, 0.86));
-  art.style.setProperty('--c-texto', mezcla(p.color, 0.28, false));
-
-  const titulo = esc(p.nombre);
-  // Portada: mini video 3D si existe; si no, la imagen o un cartel dibujado.
-  const medioInterno = p.portada
-    ? `<video class="portada-video" muted loop playsinline preload="none" poster="${esc(p.portada)}.jpg" aria-label="Portada animada de ${titulo}"><source src="${esc(p.portada)}.mp4" type="video/mp4"></video>`
-    : p.imagen
-      ? `<img src="${esc(p.imagen)}" alt="Vista de ${titulo}" loading="lazy" decoding="async">`
-      : '';
-  const caja = p.portada ? 'tarjeta-plana' : (p.interactivo ? 'tarjeta-3d' : 'tarjeta-plana');
-  const enlace = p.demo || p.repo;
-  const medio = (p.demo || p.repo)
-    ? `<div class="tarjeta-medio" data-elegir role="button" tabindex="0" aria-label="Opciones de ${titulo}">
-         ${p.interactivo ? '<span class="insignia"><i>3D</i>Interactivo</span>' : ''}
-         <div class="${caja}">${medioInterno}</div>
-       </div>`
-    : `<div class="tarjeta-medio"><div class="${caja}">${medioInterno}</div></div>`;
-
-  const detalles = (p.detalles || []).length
-    ? `<ul class="tarjeta-detalles">${p.detalles.map(d => `<li>${esc(d)}</li>`).join('')}</ul>` : '';
-  const chips = (p.tecnologias || []).map(t => `<span class="chip">${esc(t)}</span>`).join('');
-
-  const acciones = [];
-  if (p.interactivo && p.demo) acciones.push(`<button class="boton-peq lleno" type="button" data-abrir>${ICONO.cubo}Probar en 3D</button>`);
-  if (p.demo) acciones.push(`<a class="boton-peq borde" href="${esc(p.demo)}" target="_blank" rel="noopener">${p.interactivo ? 'Sitio' : 'Visitar'}${ICONO.flecha}</a>`);
-  if (p.repo) acciones.push(`<a class="boton-peq borde" href="${esc(p.repo)}" target="_blank" rel="noopener">${ICONO.codigo}Código</a>`);
-
-  art.innerHTML = `
-    ${medio}
-    <div class="tarjeta-cuerpo">
-      <p class="tarjeta-cat">${esc(p.categoria)}${p.anio ? ` · ${esc(p.anio)}` : ''}</p>
-      <h3>${titulo}</h3>
-      <p class="tarjeta-resumen">${esc(p.resumen)}</p>
-      ${detalles}
-      <div class="chips">${chips}</div>
-      <div class="tarjeta-acciones">${acciones.join('')}</div>
-    </div>`;
-
+// El HTML de cada tarjeta sale de plantillas.js; aquí solo se le agrega lo interactivo.
+function prepararTarjeta(art, p) {
+  const medio = $('.tarjeta-medio', art);
   if (!p.imagen && !p.portada) {
     const lienzo = dibujarCartel(p, { ancho: 960, alto: 600, conTitulo: false });
     lienzo.setAttribute('role', 'img');
     lienzo.setAttribute('aria-label', `Portada de ${p.nombre}`);
     $(p.interactivo ? '.tarjeta-3d' : '.tarjeta-plana', art).appendChild(lienzo);
   }
-
   $$('[data-elegir]', art).forEach(b => {
     b.addEventListener('click', () => elegirAccion(p));
     b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); elegirAccion(p); } });
   });
-  $$('[data-abrir]', art).forEach(b => {
-    b.addEventListener('click', () => abrirVisor(p));
-    b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrirVisor(p); } });
-  });
-  if (p.interactivo && !p.portada && !tactil) inclinarConPuntero($('.tarjeta-medio', art));
+  $$('[data-abrir]', art).forEach(b => b.addEventListener('click', () => abrirVisor(p)));
+  if (p.interactivo && !p.portada && !tactil) inclinarConPuntero(medio);
   const video = $('.portada-video', art);
   if (video) observarVideo(video);
-  return art;
+}
+
+function pintarProyectos() {
+  const rejilla = $('#rejilla');
+  rejilla.innerHTML = proyectos.map(htmlTarjeta).join('');
+  $$('.tarjeta', rejilla).forEach(art => {
+    const p = proyectos.find(x => x.id === art.dataset.id);
+    if (p) prepararTarjeta(art, p);
+  });
 }
 
 // Los mini videos solo corren mientras se ven en pantalla.
@@ -215,28 +153,12 @@ function inclinarConDesplazamiento() {
 
 function pintarFiltros(datos) {
   const caja = $('#filtros');
-  const cats = (datos.categorias || []).filter(c => proyectos.some(p => p.categoria === c));
-  proyectos.forEach(p => { if (p.categoria && !cats.includes(p.categoria)) cats.push(p.categoria); });
-  const cuenta = f => proyectos.filter(f).length;
-  const botones = [
-    { tipo: 'todos', valor: '', texto: 'Todos', n: proyectos.length },
-    { tipo: 'interactivos', valor: '', texto: 'Interactivos 3D', n: cuenta(p => p.interactivo) },
-    ...cats.map(c => ({ tipo: 'categoria', valor: c, texto: c, n: cuenta(p => p.categoria === c) }))
-  ];
-  if (filtro.tipo === 'tec') botones.push({ tipo: 'tec', valor: filtro.valor, texto: filtro.valor, n: cuenta(p => usa(p, filtro.valor)), quitar: true });
-
-  caja.innerHTML = botones.map(b => {
-    const activo = b.tipo === filtro.tipo && b.valor === filtro.valor;
-    return `<button class="filtro${activo ? ' activo' : ''}" role="tab" aria-selected="${activo}" data-tipo="${b.tipo}" data-valor="${esc(b.valor)}">
-      ${esc(b.texto)}<small>${b.n}</small>${b.quitar ? ' ✕' : ''}</button>`;
-  }).join('');
+  caja.innerHTML = htmlFiltros(datos, filtro);
   $$('.filtro', caja).forEach(b => b.addEventListener('click', () => {
     if (b.dataset.tipo === 'tec' && filtro.tipo === 'tec') aplicarFiltro('todos', '');
     else aplicarFiltro(b.dataset.tipo, b.dataset.valor);
   }));
 }
-
-const usa = (p, tec) => (p.tecnologias || []).some(t => clave(t) === clave(tec));
 
 function aplicarFiltro(tipo, valor, datos = window.__datos) {
   filtro.tipo = tipo; filtro.valor = valor;
@@ -264,50 +186,18 @@ function aplicarFiltro(tipo, valor, datos = window.__datos) {
 
 // ---------- habilidades ----------
 function pintarHabilidades(datos) {
-  const estados = datos.estados || {};
-  const usados = new Set((datos.habilidades || []).flatMap(g => g.items.map(i => i.estado)));
-  $('#leyenda').innerHTML = Object.entries(estados)
-    .filter(([k]) => usados.has(k))
-    .map(([k, v]) => `<span><i class="estado estado-${esc(k)}"></i>${esc(v)}</span>`).join('');
-
-  const grupos = datos.habilidades || [];
-  const resto = grupos.length - 2;
-  $('#bento').innerHTML = grupos.map((g, i) => {
-    let clase = 'grupo';
-    if (i < 2) clase += ' ancho';
-    else if (resto % 3 === 2 && i >= grupos.length - 2) clase += ' ancho';
-    const estilo = resto % 3 === 1 && i === grupos.length - 1 ? ' style="grid-column: 1 / -1"' : '';
-    const items = g.items.map(h => {
-      const n = proyectos.filter(p => usa(p, h.nombre)).length;
-      const punto = `<i class="estado estado-${esc(h.estado)}" title="${esc(estados[h.estado] || h.estado)}"></i>`;
-      return n
-        ? `<li><button class="habilidad" type="button" data-tec="${esc(h.nombre)}" title="Ver los proyectos donde uso ${esc(h.nombre)}">${punto}${esc(h.nombre)}<small>${n}</small></button></li>`
-        : `<li><span class="habilidad">${punto}${esc(h.nombre)}</span></li>`;
-    }).join('');
-    return `<div class="${clase}"${estilo}>
-      <div class="grupo-cabeza"><h3>${esc(g.grupo)}</h3><span class="grupo-cuenta">${g.items.length}</span></div>
-      <ul class="habilidades-lista">${items}</ul>
-    </div>`;
-  }).join('');
-
+  $('#leyenda').innerHTML = htmlLeyenda(datos);
+  $('#bento').innerHTML = htmlBento(datos);
   $$('#bento [data-tec]').forEach(b => b.addEventListener('click', () => {
     aplicarFiltro('tec', b.dataset.tec);
     $('#proyectos').scrollIntoView({ behavior: reducir ? 'auto' : 'smooth' });
   }));
-
-  // cinta con lo que uso y lo que aprendo
-  const nombres = grupos.flatMap(g => g.items.map(i => i.nombre));
-  const una = nombres.map(n => `<span>${esc(n)}</span>`).join('');
-  $('#cinta').innerHTML = una + una;
+  $('#cinta').innerHTML = htmlCinta(datos);
 }
 
 // ---------- cifras ----------
 function pintarCifras(datos) {
-  const valores = {
-    proyectos: proyectos.length,
-    interactivos: proyectos.filter(p => p.interactivo).length,
-    habilidades: (datos.habilidades || []).reduce((s, g) => s + g.items.length, 0)
-  };
+  const valores = cifras(datos);
   $$('[data-cifra]').forEach(el => {
     const fin = valores[el.dataset.cifra] || 0;
     if (M) M.animate(0, fin, { duration: 1.6, delay: 0.8, ease: SUAVE, onUpdate: v => { el.textContent = Math.round(v); } });
@@ -318,22 +208,23 @@ function pintarCifras(datos) {
 // ---------- elegir: ver simulación o ir al sitio ----------
 let enfoqueAntesElegir = null;
 function elegirAccion(p) {
-  if (!p.demo) { window.open(p.repo, '_blank', 'noopener'); return; }
+  const demo = urlSegura(p.demo);
+  if (!demo) { const repo = urlSegura(p.repo); if (repo) window.open(repo, '_blank', 'noopener'); return; }
   enfoqueAntesElegir = document.activeElement;
   $('#elegir-titulo').textContent = p.nombre;
   const sim = $('#elegir-simulacion');
   sim.innerHTML = `${ICONO.cubo}${p.interactivo ? 'Ver simulación en 3D' : 'Ver vista previa'}`;
   sim.onclick = () => { cerrarElegir(false); abrirVisor(p); };
   const ir = $('#elegir-sitio');
-  ir.href = p.demo;
+  ir.href = demo;
   ir.innerHTML = `Ir al sitio${ICONO.flecha}`;
   ir.onclick = () => cerrarElegir(false);
-  $('#elegir').hidden = false;
+  abrirDialogo($('#elegir'));
   if (M) M.animate('.elegir-caja', { opacity: [0, 1], transform: ['translateY(24px)', 'translateY(0px)'] }, { duration: 0.35, ease: SUAVE });
   sim.focus();
 }
 function cerrarElegir(devolver = true) {
-  $('#elegir').hidden = true;
+  cerrarDialogo($('#elegir'));
   if (devolver && enfoqueAntesElegir) enfoqueAntesElegir.focus();
 }
 document.addEventListener('click', e => { if (e.target.closest('[data-cerrar-elegir]')) cerrarElegir(); });
@@ -400,28 +291,29 @@ function usarPantalla() {
 }
 
 function abrirVisor(p) {
-  if (!p.demo) return;
+  const demo = urlSegura(p.demo);
+  if (!demo) return;
   visor.p = p;
   visor.usando = false;
   visor.enfoqueAntes = document.activeElement;
   $('#visor-cat').textContent = p.categoria || '';
   $('#visor-titulo').textContent = p.nombre;
-  $('#visor-abrir').href = p.demo;
+  $('#visor-abrir').href = demo;
   $('#visor-pista').textContent = 'Arrastra para girarlo en 3D · toca la pantalla para usarlo';
 
   const pantalla = $('#pantalla');
   pantalla.innerHTML = `<div class="pantalla-carga"><span></span>Cargando ${esc(p.nombre)}…</div>
-    <iframe src="${esc(p.demo)}" title="${esc(p.nombre)}" allow="fullscreen; clipboard-write" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    <iframe src="${esc(demo)}" title="${esc(p.nombre)}" allow="fullscreen; clipboard-write" referrerpolicy="no-referrer-when-downgrade"></iframe>
     <button class="pantalla-velo" type="button" aria-label="Usar ${esc(p.nombre)} aquí"><span>Toca para usarlo</span></button>`;
   const marco = $('iframe', pantalla);
   $('.pantalla-velo', pantalla).addEventListener('click', usarPantalla);
   marco.addEventListener('load', () => $('.pantalla-carga', pantalla)?.remove(), { once: true });
   setTimeout(() => {
     const carga = $('.pantalla-carga', pantalla);
-    if (carga && visor.p === p) carga.insertAdjacentHTML('beforeend', `<a class="boton-peq borde" href="${esc(p.demo)}" target="_blank" rel="noopener">¿No carga? Ábrelo aquí${ICONO.flecha}</a>`);
+    if (carga && visor.p === p) carga.insertAdjacentHTML('beforeend', `<a class="boton-peq borde" href="${esc(demo)}" target="_blank" rel="noopener">¿No carga? Ábrelo aquí${ICONO.flecha}</a>`);
   }, 6000);
 
-  $('#visor').hidden = false;
+  abrirDialogo($('#visor'));
   document.documentElement.style.overflow = 'hidden';
   visor.abierto = true;
   ponerVista(window.innerWidth < 760 ? 'celular' : 'escritorio');
@@ -438,7 +330,7 @@ function cerrarVisor() {
   visor.trx = 18; visor.try_ = 40; visor.tf = 0.75;
   const fin = () => {
     visor.abierto = false;
-    $('#visor').hidden = true;
+    cerrarDialogo($('#visor'));
     $('#pantalla').innerHTML = '';
     document.documentElement.style.overflow = '';
     visor.enfoqueAntes?.focus?.({ preventScroll: true });
@@ -585,8 +477,7 @@ async function iniciar() {
   proyectos = datos.proyectos || [];
 
   pintarPerfil(datos.perfil || {});
-  const rejilla = $('#rejilla');
-  proyectos.forEach(p => rejilla.appendChild(tarjeta(p)));
+  pintarProyectos();
   pintarFiltros(datos);
   pintarHabilidades(datos);
   pintarCifras(datos);

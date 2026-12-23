@@ -4,8 +4,12 @@ Sitio web con mis desarrollos y mis habilidades. Los proyectos interactivos se m
 una galería que se gira con el dedo en la portada, y un visor que abre cada proyecto en vivo
 dentro de un celular o una pantalla en 3D.
 
-Es un sitio estático (HTML, CSS y JavaScript sin compilar). Funciona en GitHub Pages tal cual,
-sin instalar nada.
+Es un sitio estático (HTML, CSS y JavaScript, sin frameworks). Antes de publicarse, un script
+pequeño revisa los datos, corre las pruebas y escribe el contenido dentro del HTML para que lo
+lean los buscadores. GitHub Actions hace todo eso solo cada vez que cambia `main`.
+
+Documentación más detallada en [`docs/`](docs/):
+[arquitectura](docs/arquitectura.md) · [publicar](docs/publicar.md) · [pruebas](docs/pruebas.md).
 
 ## Qué hay en cada archivo
 
@@ -15,16 +19,27 @@ sin instalar nada.
 | `assets/proyectos/` | Imágenes de los proyectos (capturas). |
 | `assets/portadas/` | Las portadas en video: una grabación `.mp4` y su imagen fija `.jpg` por proyecto. |
 | `herramientas/portadas.py` | El programa que arma las portadas en video a partir de las grabaciones de `herramientas/grabaciones/`. |
+| `data/sitio.json` | Datos del sitio para buscadores: dirección pública, nombre completo, imagen para compartir y qué carpetas se publican. |
 | `index.html` | Estructura de la página y el titular de la portada. |
 | `css/estilos.css` | Diseño. Los colores están al inicio, en `:root`. |
+| `css/fuentes.css` | Carga las tipografías desde `assets/fuentes/`. |
 | `js/app.js` | Pinta los proyectos, los filtros, las habilidades, el visor 3D y las animaciones. |
+| `js/plantillas.js` | Convierte los datos en HTML. Lo usan el navegador y el script de construcción. |
+| `js/utilidades.js` | Funciones pequeñas: escapar texto, filtrar enlaces, calcular contraste. |
+| `js/dialogo.js` | Ventanas modales accesibles (el foco no se escapa mientras están abiertas). |
 | `js/galeria3d.js` | La galería 3D de la portada (Three.js). |
 | `js/carteles.js` | Dibuja la portada de los proyectos que no tienen imagen. |
+| `vendor/` | Copias de Three.js y Motion, con sus licencias. |
+| `herramientas/validar.mjs` | Revisa `data/portafolio.json` y explica qué está mal. |
+| `herramientas/construir.mjs` | Construye la versión publicada en `_site/`. |
+| `herramientas/compartir.py` | Genera `assets/compartir.png`, la imagen que sale al compartir el enlace. |
+| `pruebas/` | Pruebas automáticas. |
+| `.github/workflows/publicar.yml` | Revisa, prueba y publica en GitHub Pages. |
 | `LICENSE` | Aviso de derechos: todos los derechos reservados. |
 | `CREDITOS.md` | Licencias de lo que es de terceros (three.js, Motion, tipografías y datos de mapas). |
 
-Librerías que usa (se cargan solas desde jsDelivr): [Three.js](https://threejs.org) para el 3D y
-[Motion](https://motion.dev) para las animaciones.
+Librerías que usa, guardadas en `vendor/` (no se descargan de otro servidor):
+[Three.js](https://threejs.org) para el 3D y [Motion](https://motion.dev) para las animaciones.
 
 ## Agregar un proyecto
 
@@ -68,7 +83,10 @@ Librerías que usa (se cargan solas desde jsDelivr): [Three.js](https://threejs.
   `"assets/portadas/mi-nuevo-proyecto"`. Si la tiene, la tarjeta muestra la grabación en lugar
   de la imagen.
 
-4. Toca **Commit changes**. En un minuto se ve en el sitio.
+4. Toca **Commit changes**. GitHub Actions revisa el archivo y, si todo está bien, lo publica
+   en uno o dos minutos. Si algo está mal (una coma, un enlace sin `https://`, una imagen que no
+   existe), no publica y en la pestaña **Actions** aparece en rojo con el problema explicado.
+   El sitio publicado sigue como estaba hasta que lo corrijas.
 
 ## Portadas en video
 
@@ -115,9 +133,9 @@ Los estados son:
 Cuando subas de nivel, solo cambia la palabra (por ejemplo de `aprendiendo` a `uso`).
 Para un grupo nuevo, copia un grupo completo con su `"grupo"` e `"items"`.
 
-> Ojo con las comas: entre dos elementos va una coma, y después del último no. Si el sitio deja
-> de mostrar los proyectos, casi siempre es una coma de más o de menos. Puedes revisar el
-> archivo pegándolo en [jsonlint.com](https://jsonlint.com).
+> Ojo con las comas: entre dos elementos va una coma, y después del último no. Si te equivocas,
+> GitHub Actions no publica y te dice en qué parte está el problema. En tu computadora puedes
+> revisarlo con `node herramientas/validar.mjs`.
 
 ## Tu perfil y tu contacto
 
@@ -133,22 +151,24 @@ El titular grande de la portada («Construyo herramientas que se pueden tocar.»
 
 ## Publicarlo con GitHub Pages
 
-1. GitHub Pages gratis necesita que el repositorio sea **público**:
-   **Settings → General → Danger Zone → Change visibility → Public**.
-2. **Settings → Pages → Build and deployment → Source: Deploy from a branch**,
-   rama `main`, carpeta `/ (root)` → **Save**.
-3. En uno o dos minutos queda en `https://clafigue8.github.io/portafolio/`.
+Se publica solo con GitHub Actions. Hay que activarlo una vez:
+**Settings → Pages → Build and deployment → Source: GitHub Actions**.
+Los pasos completos, y qué hacer si algo falla, están en [docs/publicar.md](docs/publicar.md).
 
 ## Verlo en tu computadora
 
-El sitio lee `data/portafolio.json`, así que no abre con doble clic en `index.html`.
-Usa un servidor local desde la carpeta del proyecto:
+Necesitas [Node.js](https://nodejs.org) 20 o más nuevo (y Python para el servidor local).
+Desde la carpeta del proyecto:
 
 ```bash
-python3 -m http.server 8000
+node herramientas/validar.mjs        # revisa los datos
+node --test pruebas/*.test.mjs       # corre las pruebas
+node herramientas/construir.mjs      # construye el sitio en _site/
+python3 -m http.server 8000 --directory _site
 ```
 
-y abre `http://localhost:8000`.
+y abre `http://localhost:8000`. No hay nada que instalar con `npm install`: el proyecto no tiene
+dependencias.
 
 ## Notas
 

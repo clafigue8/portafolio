@@ -1,0 +1,60 @@
+# Revisa, prueba y publica el portafolio en GitHub Pages.
+#
+# - En cada pull request: valida los datos, corre las pruebas y construye (no publica).
+# - En cada cambio en main: hace lo mismo y, si todo pasa, publica _site/ en GitHub Pages.
+# - También se puede lanzar a mano desde la pestaña Actions ("Run workflow").
+#
+# Para que publique, en GitHub: Settings → Pages → Source debe decir "GitHub Actions".
+name: Revisar y publicar
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Si llegan dos publicaciones seguidas, se cancela la vieja y queda la última.
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  construir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validar data/portafolio.json
+        run: node herramientas/validar.mjs
+      - name: Pruebas
+        run: node --test pruebas/*.test.mjs
+      - name: Construir el sitio
+        run: node herramientas/construir.mjs
+      - name: Preparar Pages
+        if: github.event_name != 'pull_request'
+        uses: actions/configure-pages@v5
+      - name: Subir el sitio construido
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  publicar:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: construir
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publicacion.outputs.page_url }}
+    steps:
+      - name: Publicar en GitHub Pages
+        id: publicacion
+        uses: actions/deploy-pages@v4
