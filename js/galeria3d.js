@@ -50,7 +50,55 @@ export async function crearGaleria({ canvas, proyectos, alElegir, alCambiar }) {
     malla.userData = { indice: i };
     pivote.add(malla);
     anillo.add(pivote);
-    piezas.push({ malla, mat, angulo: a, fase: Math.random() * Math.PI * 2 });
+    piezas.push({ malla, mat, tex, angulo: a, fase: Math.random() * Math.PI * 2 });
+  }
+
+  // ---------- video en la pieza de frente ----------
+  // Un solo video para toda la galería: corre en la pieza que queda de frente y, al girar,
+  // pasa a la siguiente. Las demás muestran su imagen fija (el primer cuadro del mismo video).
+  const vid = document.createElement('video');
+  vid.muted = true; vid.defaultMuted = true; vid.loop = true; vid.playsInline = true;
+  vid.setAttribute('muted', ''); vid.setAttribute('playsinline', ''); vid.setAttribute('webkit-playsinline', '');
+  vid.preload = 'auto';
+  const texVideo = new THREE.VideoTexture(vid);
+  texVideo.colorSpace = THREE.SRGBColorSpace;
+  // esquinas redondeadas también para el video
+  const mascara = document.createElement('canvas');
+  mascara.width = 512; mascara.height = 320;
+  const mc = mascara.getContext('2d');
+  mc.fillStyle = '#000'; mc.fillRect(0, 0, 512, 320);
+  mc.fillStyle = '#fff'; mc.beginPath();
+  if (mc.roundRect) mc.roundRect(0, 0, 512, 320, 20); else mc.rect(0, 0, 512, 320);
+  mc.fill();
+  const texMascara = new THREE.CanvasTexture(mascara);
+  let conVideo = -1, pidiendo = -1;
+  function quitarVideo() {
+    if (conVideo >= 0) {
+      const p = piezas[conVideo];
+      p.mat.map = p.tex; p.mat.alphaMap = null; p.mat.needsUpdate = true;
+    }
+    conVideo = -1;
+  }
+  function ponerVideo(i) {
+    if (i === conVideo || i === pidiendo) return;
+    quitarVideo();
+    const p = proyectos[i];
+    if (!p.portada) { vid.pause(); return; }
+    pidiendo = i;
+    vid.src = p.portada + '.mp4';
+    vid.addEventListener('playing', () => {
+      if (pidiendo !== i) return;
+      pidiendo = -1;
+      const pz = piezas[i];
+      pz.mat.map = texVideo; pz.mat.alphaMap = texMascara; pz.mat.needsUpdate = true;
+      conVideo = i;
+    }, { once: true });
+    vid.play().catch(() => {
+      // bloqueado (por ejemplo en bajo consumo): arranca con el primer toque
+      const arrancar = () => { if (pidiendo === i) vid.play().catch(() => {}); };
+      document.addEventListener('touchend', arrancar, { once: true, passive: true });
+      document.addEventListener('click', arrancar, { once: true });
+    });
   }
 
   // Sombra suave bajo el carrusel
@@ -164,11 +212,18 @@ export async function crearGaleria({ canvas, proyectos, alElegir, alCambiar }) {
       if (c > mejorCos) { mejorCos = c; mejor = i; }
     });
     if (mejor !== frente) { frente = mejor; alCambiar?.(proyectos[frente], frente); }
+    // el video entra cuando la pieza ya está casi quieta de frente
+    if (mejorCos > 0.995 && !arrastrando) ponerVideo(frente);
+    else if (mejorCos < 0.97 && conVideo >= 0) { quitarVideo(); vid.pause(); pidiendo = -1; }
   }
 
   // Pausar cuando no se ve
   let visible = true;
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(canvas);
+  new IntersectionObserver(([e]) => {
+    visible = e.isIntersecting;
+    if (!visible) vid.pause();
+    else if (conVideo >= 0) vid.play().catch(() => {});
+  }).observe(canvas);
   window.addEventListener('scroll', () => {
     desplazamiento = Math.min(1, window.scrollY / Math.max(window.innerHeight, 1));
   }, { passive: true });

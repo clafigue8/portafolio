@@ -139,21 +139,112 @@ function tarjeta(p) {
   });
   if (p.interactivo && !p.portada && !tactil) inclinarConPuntero($('.tarjeta-medio', art));
   const video = $('.portada-video', art);
-  if (video) observarVideo(video);
+  if (video) { observarVideo(video); portadaInteractiva($('.tarjeta-medio', art)); }
   return art;
 }
 
-// Los mini videos solo corren mientras se ven; con movimiento reducido se queda la imagen fija.
+// Los mini videos solo corren mientras se ven en pantalla.
+// En iPhone el video tiene que ir silenciado y "en línea" para poder arrancar solo; si el
+// teléfono lo bloquea (por ejemplo en modo de bajo consumo), arranca con el primer toque.
 let vigiaVideos = null;
+const videosEnPantalla = new Set();
+let esperandoToque = false;
+function reproducir(video) {
+  const intento = video.play();
+  if (intento && intento.catch) intento.catch(() => {
+    if (esperandoToque) return;
+    esperandoToque = true;
+    const arrancar = () => {
+      esperandoToque = false;
+      videosEnPantalla.forEach(v => v.play().catch(() => {}));
+    };
+    document.addEventListener('touchend', arrancar, { once: true, passive: true });
+    document.addEventListener('click', arrancar, { once: true });
+  });
+}
 function observarVideo(video) {
-  if (reducir || !('IntersectionObserver' in window)) return;
+  video.muted = true;
+  video.defaultMuted = true;
+  video.playsInline = true;
+  video.setAttribute('webkit-playsinline', '');
+  if (!('IntersectionObserver' in window)) { video.autoplay = true; reproducir(video); return; }
   vigiaVideos ??= new IntersectionObserver(entradas => {
     entradas.forEach(e => {
-      if (e.isIntersecting) e.target.play().catch(() => {});
-      else e.target.pause();
+      if (e.isIntersecting) { videosEnPantalla.add(e.target); reproducir(e.target); }
+      else { videosEnPantalla.delete(e.target); e.target.pause(); }
     });
-  }, { threshold: 0.35 });
+  }, { threshold: 0.25 });
   vigiaVideos.observe(video);
+}
+
+// Portada interactiva: con el dedo (o el mouse) la portada gira en 3D mientras el video corre.
+// Deslizar despacio la inclina y al soltar regresa con rebote; un deslizamiento rápido le da
+// una vuelta completa. El gesto vertical se deja para bajar la página.
+function portadaInteractiva(medio) {
+  const caja = $('.tarjeta-plana', medio);
+  const video = $('video', medio);
+  let activo = false, decidido = false, horizontal = false, x0 = 0, y0 = 0, xa = 0, ta = 0, vx = 0, movido = 0, girando = false;
+  const poner = (ry, rx, s = 0.94) => { caja.style.transform = `rotateY(${ry}deg) rotateX(${rx}deg) scale(${s})`; };
+  const soltar = () => {
+    if (girando) return;
+    if (Math.abs(vx) > 0.55 && !reducir) { // vuelta completa
+      girando = true;
+      caja.style.transition = 'transform 1s cubic-bezier(.2,.8,.25,1)';
+      poner(vx > 0 ? 360 : -360, 0, 1);
+      caja.addEventListener('transitionend', function fin() {
+        caja.removeEventListener('transitionend', fin);
+        caja.style.transition = 'none';
+        caja.style.transform = '';
+        void caja.offsetWidth;
+        caja.style.transition = '';
+        girando = false;
+      });
+    } else {
+      caja.style.transition = 'transform .9s cubic-bezier(.25,1.55,.4,1)';
+      caja.style.transform = '';
+    }
+    medio.classList.remove('girando');
+  };
+  medio.addEventListener('pointerdown', e => {
+    if (girando) return;
+    activo = true; decidido = e.pointerType === 'mouse'; horizontal = decidido;
+    x0 = xa = e.clientX; y0 = e.clientY; ta = performance.now(); vx = 0; movido = 0;
+    if (video && video.paused) video.play().catch(() => {});
+  });
+  medio.addEventListener('pointermove', e => {
+    const r = medio.getBoundingClientRect();
+    if (!activo) {
+      if (e.pointerType !== 'mouse' || girando) return;
+      // con el mouse, la portada sigue al puntero sin necesidad de arrastrar
+      const px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
+      caja.style.transition = 'transform .25s ease-out';
+      poner(px * 18, -py * 12, 0.97);
+      return;
+    }
+    const dx = e.clientX - x0, dy = e.clientY - y0;
+    if (!decidido) {
+      if (Math.abs(dx) + Math.abs(dy) < 8) return;
+      decidido = true; horizontal = Math.abs(dx) > Math.abs(dy);
+      if (!horizontal) { activo = false; return; }
+    }
+    const ahora = performance.now();
+    vx = (e.clientX - xa) / Math.max(1, ahora - ta);
+    xa = e.clientX; ta = ahora;
+    movido = Math.max(movido, Math.abs(dx));
+    medio.classList.add('girando');
+    caja.style.transition = 'none';
+    poner(Math.max(-55, Math.min(55, dx * 0.35)), Math.max(-14, Math.min(14, -dy * 0.12)));
+  });
+  const terminar = () => { if (!activo) return; activo = false; if (movido > 0) soltar(); };
+  medio.addEventListener('pointerup', terminar);
+  medio.addEventListener('pointercancel', () => { activo = false; soltar(); });
+  medio.addEventListener('pointerleave', e => {
+    if (e.pointerType === 'mouse') { activo = false; caja.style.transition = ''; caja.style.transform = ''; }
+  });
+  // si se deslizó para girarla, no abrir el visor ni el enlace
+  medio.addEventListener('click', e => {
+    if (movido > 10) { e.preventDefault(); e.stopImmediatePropagation(); movido = 0; }
+  }, true);
 }
 
 function inclinarConPuntero(medio) {

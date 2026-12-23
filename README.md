@@ -72,8 +72,10 @@ Librerías que usa (se cargan solas desde jsDelivr): [Three.js](https://threejs.
 
 Cada proyecto tiene un mini video de 4 segundos que se repite: un teléfono o una ventana de
 navegador en 3D con capturas reales del proyecto, sobre un fondo de color en movimiento, todos con la
-misma letra (Bricolage Grotesque). Los videos solo corren mientras la tarjeta se ve en pantalla, y si
-el teléfono tiene activado «reducir movimiento» se queda la imagen fija.
+misma letra (Bricolage Grotesque). Los videos solo corren mientras la tarjeta se ve en pantalla. Y
+al deslizar el dedo sobre una portada, gira en 3D y regresa con rebote; un deslizamiento rápido le
+da una vuelta completa. En la galería 3D de arriba, el proyecto que queda de frente también muestra su
+video.
 
 Para hacer o rehacer portadas (necesita Python con Pillow y numpy, y ffmpeg):
 
