@@ -14,6 +14,7 @@ const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const esTexto = v => typeof v === 'string' && v.trim() !== '';
 const esHttps = v => typeof v === 'string' && /^https:\/\/[^\s"'<>]+$/.test(v);
 const esRutaLocal = v => typeof v === 'string' && /^[a-z0-9][a-z0-9/_.-]*$/i.test(v) && !v.includes('..');
+const esListaDeTextos = v => Array.isArray(v) && v.every(esTexto);
 const esColor = v => typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v);
 
 async function existe(rel) {
@@ -39,6 +40,7 @@ export async function validarDatos(d, { revisarArchivos = true } = {}) {
       if (!esTexto(perfil[campo])) error(`perfil.${campo}`, 'debe ser un texto no vacío');
     }
     if (perfil.correo && !/^[^\s@<>"']+@[^\s@<>"']+\.[a-z]{2,}$/i.test(perfil.correo)) error('perfil.correo', `"${perfil.correo}" no parece un correo válido`);
+    if (perfil.telefono && !/^\+?[0-9 ()-]{7,20}$/.test(String(perfil.telefono).trim())) error('perfil.telefono', `"${perfil.telefono}" solo puede llevar números, espacios, guiones y un + al inicio`);
     (perfil.enlaces || []).forEach((e, i) => {
       if (!esTexto(e.nombre)) error(`perfil.enlaces[${i}].nombre`, 'falta el nombre');
       if (!esHttps(e.url)) error(`perfil.enlaces[${i}].url`, `"${e.url}" debe empezar con https://`);
@@ -46,7 +48,10 @@ export async function validarDatos(d, { revisarArchivos = true } = {}) {
     (perfil.estudios || []).forEach((e, i) => {
       if (!esTexto(e.titulo)) error(`perfil.estudios[${i}].titulo`, 'falta el título');
     });
+    if (perfil.propuesta !== undefined && !esTexto(perfil.propuesta)) error('perfil.propuesta', 'debe ser un texto no vacío (o quita el campo)');
+    if (perfil.intereses !== undefined && !esListaDeTextos(perfil.intereses)) error('perfil.intereses', 'debe ser una lista de textos');
   }
+  if (d.fundamentos !== undefined && !esListaDeTextos(d.fundamentos)) error('fundamentos', 'debe ser una lista de textos');
 
   // ---------- categorías y estados ----------
   const categorias = Array.isArray(d.categorias) ? d.categorias : [];
@@ -75,7 +80,23 @@ export async function validarDatos(d, { revisarArchivos = true } = {}) {
     if (p.interactivo && !p.demo) error(`${donde}.interactivo`, 'un proyecto interactivo necesita un enlace "demo"');
     if (p.anio !== undefined && !(Number.isInteger(p.anio) && p.anio >= 2000 && p.anio <= 2100)) error(`${donde}.anio`, 'debe ser un año como 2026');
     for (const campo of ['detalles', 'tecnologias']) {
-      if (p[campo] !== undefined && !(Array.isArray(p[campo]) && p[campo].every(esTexto))) error(`${donde}.${campo}`, 'debe ser una lista de textos');
+      if (p[campo] !== undefined && !esListaDeTextos(p[campo])) error(`${donde}.${campo}`, 'debe ser una lista de textos');
+    }
+    if (p.grupo !== undefined && p.grupo !== 'otros') error(`${donde}.grupo`, 'el único valor posible es "otros" (o quita el campo)');
+    if (p.nota !== undefined && !esTexto(p.nota)) error(`${donde}.nota`, 'debe ser un texto no vacío (o quita el campo)');
+    if (p.validacion !== undefined) {
+      const v = p.validacion;
+      if (!v || typeof v !== 'object') error(`${donde}.validacion`, 'debe ser un objeto con nivel, modelo y pruebas');
+      else {
+        if (![1, 2, 3, 4].includes(v.nivel)) error(`${donde}.validacion.nivel`, 'debe ser 1, 2, 3 o 4 (ver docs/simulaciones.md)');
+        for (const campo of ['modelo', 'pruebas']) {
+          if (!esTexto(v[campo])) error(`${donde}.validacion.${campo}`, 'debe ser un texto no vacío');
+        }
+        if (v.limites !== undefined && !esTexto(v.limites)) error(`${donde}.validacion.limites`, 'debe ser un texto no vacío');
+        if (v.enlacePruebas !== undefined && !esHttps(v.enlacePruebas)) error(`${donde}.validacion.enlacePruebas`, `"${v.enlacePruebas}" debe empezar con https://`);
+        // Del nivel 2 en adelante tiene que haber pruebas que se puedan revisar.
+        if (v.nivel >= 2 && !v.enlacePruebas) error(`${donde}.validacion.enlacePruebas`, `el nivel ${v.nivel} necesita el enlace a las pruebas`);
+      }
     }
     for (const campo of ['interactivo', 'destacado']) {
       if (p[campo] !== undefined && typeof p[campo] !== 'boolean') error(`${donde}.${campo}`, 'debe ser true o false');
@@ -100,6 +121,7 @@ export async function validarDatos(d, { revisarArchivos = true } = {}) {
   if (!Array.isArray(d.habilidades)) error('habilidades', 'debe ser una lista de grupos');
   grupos.forEach((g, i) => {
     if (!esTexto(g.grupo)) error(`habilidades[${i}].grupo`, 'falta el nombre del grupo');
+    if (g.tipo !== undefined && g.tipo !== 'idiomas') error(`habilidades[${i}].tipo`, 'el único valor posible es "idiomas" (o quita el campo)');
     if (!Array.isArray(g.items)) { error(`habilidades[${i}].items`, 'debe ser una lista'); return; }
     g.items.forEach((h, j) => {
       const donde = `habilidades[${i}] (${g.grupo}).items[${j}]`;

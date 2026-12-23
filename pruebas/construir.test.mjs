@@ -11,9 +11,14 @@ const datos = await leerDatos();
 const html = prerenderizar(fuente, datos, sitio);
 
 test('cada proyecto aparece escrito en el HTML', () => {
+  // Los de "Otros proyectos" van en una lista aparte, sin tarjeta.
   const tarjetas = html.match(/<article class="tarjeta/g) || [];
-  assert.equal(tarjetas.length, datos.proyectos.length);
-  for (const p of datos.proyectos) assert.ok(html.includes(`data-id="${p.id}"`), p.id);
+  const enOtros = datos.proyectos.filter(p => p.grupo === 'otros');
+  assert.equal(tarjetas.length, datos.proyectos.length - enOtros.length);
+  for (const p of datos.proyectos) {
+    if (p.grupo === 'otros') assert.ok(html.includes(p.nombre.replace(/&/g, '&amp;')), p.id);
+    else assert.ok(html.includes(`data-id="${p.id}"`), p.id);
+  }
 });
 
 test('no quedan textos "undefined" ni "null" visibles', () => {

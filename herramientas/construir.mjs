@@ -20,8 +20,9 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { validarDatos, leerDatos } from './validar.mjs';
 import {
-  htmlTarjeta, htmlFiltros, htmlLeyenda, htmlBento, htmlCinta,
-  htmlEstudios, htmlContacto, cifras, iniciales
+  htmlTarjeta, htmlFiltros, htmlNiveles, htmlCinta, htmlFichas, htmlEscala,
+  htmlEstudios, htmlIntereses, htmlIdiomas, htmlOtros, htmlContacto, htmlContactoDatos,
+  cifras, iniciales, principales, otros, textosPerfil
 } from '../js/plantillas.js';
 import { esc, urlSegura } from '../js/utilidades.js';
 
@@ -94,14 +95,20 @@ export function datosEstructurados(datos, sitio) {
 /** Escribe todo el contenido dentro del HTML. */
 export function prerenderizar(html, datos, sitio) {
   const perfil = datos.perfil || {};
-  html = rellenarPerfil(html, perfil);
+  html = rellenarPerfil(html, textosPerfil(perfil));
   html = rellenar(html, 'filtros', htmlFiltros(datos));
-  html = rellenar(html, 'rejilla', (datos.proyectos || []).map(htmlTarjeta).join(''));
-  html = rellenar(html, 'leyenda', htmlLeyenda(datos));
-  html = rellenar(html, 'bento', htmlBento(datos));
+  html = rellenar(html, 'rejilla', principales(datos).map(htmlTarjeta).join(''));
+  html = rellenar(html, 'otros', htmlOtros(datos));
+  if (otros(datos).length) html = html.replace('id="otros-bloque" hidden', 'id="otros-bloque"');
+  html = rellenar(html, 'fichas', htmlFichas(datos));
+  html = rellenar(html, 'escala', htmlEscala());
+  html = rellenar(html, 'niveles', htmlNiveles(datos));
   html = rellenar(html, 'cinta', htmlCinta(datos));
   html = rellenar(html, 'estudios', htmlEstudios(perfil));
+  html = rellenar(html, 'intereses', htmlIntereses(perfil));
+  html = rellenar(html, 'idiomas', htmlIdiomas(datos));
   html = rellenar(html, 'contacto-enlaces', htmlContacto(perfil));
+  html = rellenar(html, 'contacto-datos', htmlContactoDatos(perfil));
   html = rellenar(html, 'anio', String(new Date().getFullYear()));
   html = rellenarCifras(html, cifras(datos));
   html = html.replace(/(<span class="marca-logo"[^>]*>)[^<]*(<\/span>)/, `$1${esc(iniciales(perfil.nombre))}$2`);

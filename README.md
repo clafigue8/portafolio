@@ -83,6 +83,16 @@ Librerías que usa, guardadas en `vendor/` (no se descargan de otro servidor):
   `"assets/portadas/mi-nuevo-proyecto"`. Si la tiene, la tarjeta muestra la grabación en lugar
   de la imagen.
 
+Campos opcionales (si no los pones, no pasa nada):
+
+- **grupo**: escribe `"otros"` para que el proyecto salga en la lista corta de «Otros proyectos»
+  y no en la rejilla principal. Sirve para trabajos que no son de ingeniería, como las tiendas.
+- **nota**: una frase que aparece en la tarjeta, por ejemplo
+  `"Trabajo en desarrollo: los resultados todavía no están publicados."`
+- **validacion**: si el proyecto es una simulación, di qué modelo usa, qué pruebas pasa y sus
+  límites. Así aparece en la sección «Simulaciones» con su nivel. Está explicado en
+  [docs/simulaciones.md](docs/simulaciones.md).
+
 4. Toca **Commit changes**. GitHub Actions revisa el archivo y, si todo está bien, lo publica
    en uno o dos minutos. Si algo está mal (una coma, un enlace sin `https://`, una imagen que no
    existe), no publica y en la pestaña **Actions** aparece en rojo con el problema explicado.
@@ -121,17 +131,25 @@ En `"habilidades"` hay grupos. Agrega una línea dentro del grupo que quieras:
 { "nombre": "MATLAB", "estado": "aprendiendo" }
 ```
 
-Los estados son:
+Los estados deciden en qué columna sale la habilidad:
 
-| estado | Se muestra como |
+| estado | Columna |
 |---|---|
-| `uso` | Lo uso en mis proyectos |
-| `practicando` | Practicando |
-| `aprendiendo` | Aprendiendo ahora |
-| `nativo` | Lengua materna |
+| `uso` | Tecnologías aplicadas |
+| `practicando` | En práctica |
+| `aprendiendo` | En aprendizaje |
+| `nativo` | (solo para idiomas) Lengua materna |
 
 Cuando subas de nivel, solo cambia la palabra (por ejemplo de `aprendiendo` a `uso`).
 Para un grupo nuevo, copia un grupo completo con su `"grupo"` e `"items"`.
+El grupo de idiomas lleva `"tipo": "idiomas"`: así sale en «Formación» y no entre las habilidades.
+
+Para mostrar una columna de **Fundamentos académicos** (las materias de la carrera que sostienen
+tus proyectos), agrega al nivel principal del archivo, junto a `"habilidades"`:
+
+```json
+"fundamentos": ["Circuitos eléctricos", "Máquinas eléctricas", "Sistemas de potencia"]
+```
 
 > Ojo con las comas: entre dos elementos va una coma, y después del último no. Si te equivocas,
 > GitHub Actions no publica y te dice en qué parte está el problema. En tu computadora puedes
@@ -140,7 +158,13 @@ Para un grupo nuevo, copia un grupo completo con su `"grupo"` e `"items"`.
 ## Tu perfil y tu contacto
 
 En `"perfil"` cambias tu nombre, tu título, tu presentación y tus estudios.
-Para que aparezca el botón «Escríbeme», pon tu correo en `"correo"`. Para agregar LinkedIn u otra red,
+
+- **propuesta**: la frase debajo del titular de la portada. Si la quitas, se usa `"presentacion"`.
+- **intereses**: la lista de temas que salen en «Formación».
+- **correo**: hace aparecer el botón «Escríbeme» y el correo escrito en «Contacto».
+- **telefono** (opcional, hoy vacío a propósito): si algún día lo pones, sale en «Contacto».
+  Recuerda que cualquiera puede verlo y que hay programas que recogen números de páginas públicas.
+ Para agregar LinkedIn u otra red,
 agrega una línea en `"enlaces"`:
 
 ```json

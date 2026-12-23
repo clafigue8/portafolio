@@ -73,9 +73,23 @@ grabaciones, varios megas), `pruebas/` y `docs/` quedan fuera del sitio publicad
 
 ## El formato de `data/portafolio.json`
 
-No se cambió en esta etapa, para no romper la rutina diaria que lo actualiza. El validador revisa
-los campos que ya existían y **acepta campos nuevos** sin quejarse. Los campos están explicados en
-el [README](../README.md#agregar-un-proyecto).
+En la etapa 2 solo se **agregaron campos opcionales**; ninguno existente cambió de nombre ni de
+forma, así que la rutina diaria que lo actualiza sigue funcionando igual. Si un campo nuevo falta,
+el sitio se ve como antes.
+
+| Campo nuevo | Dónde | Para qué |
+|---|---|---|
+| `perfil.propuesta` | perfil | Frase de la portada (si falta, usa `presentacion`). |
+| `perfil.intereses` | perfil | Lista de intereses en «Formación». |
+| `perfil.telefono` | perfil | Teléfono en «Contacto» (hoy no se usa). |
+| `fundamentos` | nivel principal | Columna «Fundamentos académicos» en «Habilidades». |
+| `tipo: "idiomas"` | un grupo de habilidades | Lo saca de «Habilidades» y lo muestra en «Formación». |
+| `grupo: "otros"` | un proyecto | Lo manda a «Otros proyectos». |
+| `nota` | un proyecto | Frase de aviso en su tarjeta. |
+| `validacion` | un proyecto | Ficha en «Simulaciones», ver [simulaciones.md](simulaciones.md). |
+
+El validador revisa estos campos cuando existen y **acepta campos desconocidos** sin quejarse.
+Los campos de siempre están explicados en el [README](../README.md#agregar-un-proyecto).
 
 ## Seguridad
 

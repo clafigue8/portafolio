@@ -21,6 +21,13 @@ export function urlSegura(url) {
 /** Correo para un enlace mailto: solo si tiene forma de correo. */
 export const correoSeguro = c => (/^[^\s@<>"']+@[^\s@<>"']+\.[a-z]{2,}$/i.test(String(c ?? '').trim()) ? String(c).trim() : '');
 
+// Teléfono: solo dígitos, espacios, guiones, paréntesis y un + inicial. Devuelve el número para tel: o ''.
+export const telefonoSeguro = t => {
+  const texto = String(t ?? '').trim();
+  if (!/^\+?[0-9 ()-]{7,20}$/.test(texto)) return '';
+  return (texto.startsWith('+') ? '+' : '') + texto.replace(/\D/g, '');
+};
+
 export const clave = s => String(s || '').trim().toLowerCase();
 
 // ---------- color ----------

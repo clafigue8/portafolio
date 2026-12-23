@@ -3,8 +3,9 @@
 import { dibujarCartel, prepararFuentes } from './carteles.js';
 import { esc, urlSegura } from './utilidades.js';
 import {
-  ICONO, usa, htmlTarjeta, htmlFiltros, htmlLeyenda, htmlBento, htmlCinta,
-  cifras, htmlEstudios, htmlContacto, iniciales
+  ICONO, usa, htmlTarjeta, htmlFiltros, htmlNiveles, htmlCinta, htmlFichas, htmlEscala,
+  cifras, htmlEstudios, htmlIntereses, htmlIdiomas, htmlOtros, htmlContacto, htmlContactoDatos, iniciales,
+  principales, otros, textosPerfil
 } from './plantillas.js';
 import { abrirDialogo, cerrarDialogo } from './dialogo.js';
 
@@ -35,9 +36,10 @@ async function cargarDatos() {
 }
 
 // ---------- perfil ----------
-function pintarPerfil(perfil) {
+function pintarPerfil(perfil, datos) {
+  const textos = textosPerfil(perfil);
   $$('[data-perfil]').forEach(el => {
-    const v = perfil[el.dataset.perfil];
+    const v = textos[el.dataset.perfil];
     if (v) el.textContent = v;
   });
   document.title = `${perfil.nombre} · Portafolio`;
@@ -45,7 +47,10 @@ function pintarPerfil(perfil) {
   const gh = (perfil.enlaces || []).find(e => /github/i.test(e.nombre));
   if (gh && urlSegura(gh.url)) $('#enlace-github').href = urlSegura(gh.url);
   $('#estudios').innerHTML = htmlEstudios(perfil);
+  $('#intereses').innerHTML = htmlIntereses(perfil);
+  $('#idiomas').innerHTML = htmlIdiomas(datos);
   $('#contacto-enlaces').innerHTML = htmlContacto(perfil);
+  $('#contacto-datos').innerHTML = htmlContactoDatos(perfil);
   $('#anio').textContent = new Date().getFullYear();
 }
 
@@ -78,6 +83,18 @@ function pintarProyectos() {
   $$('.tarjeta', rejilla).forEach(art => {
     const p = proyectos.find(x => x.id === art.dataset.id);
     if (p) prepararTarjeta(art, p);
+  });
+  $('#otros').innerHTML = htmlOtros(window.__datos);
+  $('#otros-bloque').hidden = !otros(window.__datos).length;
+}
+
+// ---------- simulaciones ----------
+function pintarSimulaciones(datos) {
+  $('#fichas').innerHTML = htmlFichas(datos);
+  $('#escala').innerHTML = htmlEscala();
+  $$('#fichas .ficha').forEach(art => {
+    const p = (datos.proyectos || []).find(x => x.id === art.dataset.id);
+    if (p) $$('[data-abrir]', art).forEach(b => b.addEventListener('click', () => abrirVisor(p)));
   });
 }
 
@@ -186,9 +203,8 @@ function aplicarFiltro(tipo, valor, datos = window.__datos) {
 
 // ---------- habilidades ----------
 function pintarHabilidades(datos) {
-  $('#leyenda').innerHTML = htmlLeyenda(datos);
-  $('#bento').innerHTML = htmlBento(datos);
-  $$('#bento [data-tec]').forEach(b => b.addEventListener('click', () => {
+  $('#niveles').innerHTML = htmlNiveles(datos);
+  $$('#niveles [data-tec]').forEach(b => b.addEventListener('click', () => {
     aplicarFiltro('tec', b.dataset.tec);
     $('#proyectos').scrollIntoView({ behavior: reducir ? 'auto' : 'smooth' });
   }));
@@ -413,10 +429,19 @@ function animarPagina() {
   progreso();
 
   // menú: marcar la sección visible
-  const enlaces = $$('.menu a');
+  const menu = $('.menu');
+  const enlaces = $$('a', menu);
   const io = new IntersectionObserver(entradas => {
     entradas.forEach(e => {
-      if (e.isIntersecting) enlaces.forEach(a => a.classList.toggle('activo', a.getAttribute('href') === '#' + e.target.id));
+      if (!e.isIntersecting) return;
+      enlaces.forEach(a => {
+        const activo = a.getAttribute('href') === '#' + e.target.id;
+        a.classList.toggle('activo', activo);
+        // En celular el menú se desplaza de lado: mantener visible el enlace activo.
+        if (activo && menu.scrollWidth > menu.clientWidth) {
+          menu.scrollTo({ left: a.offsetLeft - (menu.clientWidth - a.offsetWidth) / 2, behavior: reducir ? 'auto' : 'smooth' });
+        }
+      });
     });
   }, { rootMargin: '-45% 0px -50% 0px' });
   $$('main section[id]').forEach(s => io.observe(s));
@@ -443,7 +468,8 @@ function animarPagina() {
     { duration: 1.4, delay: 0.3, ease: SUAVE });
 
   inView('.seccion-cabeza', el => {
-    animate(el.children, { opacity: [0, 1], transform: ['translateY(30px)', 'translateY(0px)'] },
+    // Motion no acepta HTMLCollection: hay que pasarle una lista normal.
+    animate([...el.children], { opacity: [0, 1], transform: ['translateY(30px)', 'translateY(0px)'] },
       { duration: 0.9, delay: stagger(0.08), ease: SUAVE });
   }, { amount: 0.3 });
 
@@ -458,7 +484,7 @@ function animarPagina() {
   };
   inView('.tarjeta', revelar, { amount: 0.12 });
   inView('.grupo', revelar, { amount: 0.15 });
-  inView('.estudios, .contacto', revelar, { amount: 0.2 });
+  inView('.ficha, .escala, .estudios, .formacion-lado, .perfil, .contacto', revelar, { amount: 0.2 });
 }
 
 // ---------- inicio ----------
@@ -474,11 +500,12 @@ async function iniciar() {
     return;
   }
   window.__datos = datos;
-  proyectos = datos.proyectos || [];
+  proyectos = principales(datos);
 
-  pintarPerfil(datos.perfil || {});
+  pintarPerfil(datos.perfil || {}, datos);
   pintarProyectos();
   pintarFiltros(datos);
+  pintarSimulaciones(datos);
   pintarHabilidades(datos);
   pintarCifras(datos);
   prepararVisor();
