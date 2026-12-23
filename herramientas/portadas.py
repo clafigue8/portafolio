@@ -56,8 +56,6 @@ GUIONES = {
 
 # Proyectos con una sola imagen: la cámara recorre la imagen ida y vuelta.
 RECORRIDOS = {
-    # captura real del mapa 3D (el navegador de grabación no dibuja WebGL)
-    "tegucigalpa-3d": {"imagen": "capturas/tegucigalpa-1.jpg", "desde": (0.5, 0.5, 1.0), "hasta": (0.62, 0.42, 1.35)},
     # la investigación no tiene sitio público: es una ilustración con sus cifras
     "investigacion-ml-fv": {"imagen": "@investigacion", "desde": (0.38, 0.52, 1.12), "hasta": (0.62, 0.52, 1.12)},
 }

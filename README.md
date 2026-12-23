@@ -78,12 +78,13 @@ entre una y otra la pantalla baja como al hacer scroll o cambia con un fundido, 
 botón, y un círculo marca dónde se tocó. Los videos solo corren mientras la tarjeta se ve en
 pantalla. En la galería 3D de arriba, el proyecto que queda de frente también muestra su video.
 
-Dos portadas son distintas: la del mapa de Tegucigalpa recorre una captura real del mapa, y la de la
-investigación de machine learning es una ilustración con sus cifras, porque no tiene sitio público.
+La portada de la investigación de machine learning es una ilustración con sus cifras, porque no
+tiene sitio público.
 
-La del simulador cardiovascular 3D es una grabación cuadro por cuadro del simulador funcionando en un
-navegador, porque su escena 3D se mueve sola: el corazón late, se amplía, se corta y se ven las curvas.
-Ese video se graba aparte y no lo rehace `herramientas/portadas.py`.
+Las del simulador cardiovascular 3D y del mapa 3D de Tegucigalpa son grabaciones cuadro por cuadro
+del sitio funcionando en un navegador, porque sus escenas 3D se mueven solas: el corazón late, se
+amplía y se corta; en el mapa se gira la ciudad y se vuela a «Las gradas más largas». Esos videos se
+graban aparte y no los rehace `herramientas/portadas.py`.
 
 Para hacer o rehacer portadas (necesita Python con Pillow y numpy, y ffmpeg):
 
