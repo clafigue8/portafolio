@@ -177,13 +177,15 @@
     },
     {
       "id": "civic-obd",
-      "nombre": "Panel OBD del Civic",
+      "nombre": "Panel OBD-II para cualquier carro",
       "categoria": "Electrónica",
       "interactivo": true,
       "destacado": false,
       "anio": 2026,
-      "resumen": "Panel de diagnóstico para un Honda Civic 2012 que lee el motor en vivo por Bluetooth, más sensores de reversa con ESP32.",
+      "resumen": "Panel de diagnóstico que lee el motor en vivo por Bluetooth y se adapta a cualquier carro de gasolina o diésel, más sensores de reversa con ESP32. Empezó para un Honda Civic 2012.",
       "detalles": [
+        "Perfil de tu carro: marca, modelo, año, motor, combustible, sensor de oxígeno y consumo de referencia",
+        "Lee el VIN y los sensores que reporta el carro; sin MAF estima el aire con la presión del múltiple",
         "RPM, refrigerante, voltaje, ajustes de combustible, sensores de oxígeno y códigos de falla",
         "Datos en vivo con un adaptador ELM327 Bluetooth LE, simulación o registro CSV",
         "Firmware para ESP32 con 4 sensores ultrasónicos JSN-SR04T"

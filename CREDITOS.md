@@ -23,6 +23,7 @@ Las portadas son grabaciones de los proyectos de la autora. La de Tegucigalpa en
 - Datos de mapa © colaboradores de OpenStreetMap, con licencia ODbL (https://www.openstreetmap.org/copyright).
 - Datos de Overture Maps Foundation, con sus licencias abiertas (https://overturemaps.org).
 - Contiene datos modificados de Copernicus Sentinel 2026.
+- Datos de edificios de Microsoft y Google, y relieve de Mapzen / SRTM, como indica ese proyecto.
 
 ## Herramientas para hacer las portadas
 
