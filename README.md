@@ -13,8 +13,8 @@ sin instalar nada.
 |---|---|
 | `data/portafolio.json` | **Todo el contenido**: tu perfil, tus proyectos y tus habilidades. Es lo único que necesitas editar. |
 | `assets/proyectos/` | Imágenes de los proyectos (capturas). |
-| `assets/portadas/` | Las portadas animadas: un mini video `.mp4` y su imagen fija `.jpg` por proyecto. |
-| `herramientas/portadas.py` | El programa que hace las portadas animadas a partir de las capturas de `herramientas/capturas/`. |
+| `assets/portadas/` | Las portadas en video: una grabación `.mp4` y su imagen fija `.jpg` por proyecto. |
+| `herramientas/portadas.py` | El programa que arma las portadas en video a partir de las grabaciones de `herramientas/grabaciones/`. |
 | `index.html` | Estructura de la página y el titular de la portada. |
 | `css/estilos.css` | Diseño. Los colores están al inicio, en `:root`. |
 | `js/app.js` | Pinta los proyectos, los filtros, las habilidades, el visor 3D y las animaciones. |
@@ -63,26 +63,28 @@ Librerías que usa (se cargan solas desde jsDelivr): [Three.js](https://threejs.
 - **color**: el color del proyecto, en formato `#RRGGBB`.
 - **demo** y **repo**: enlaces al sitio en vivo y al código. Puedes dejar cualquiera vacío.
 - **portada** (opcional): la ruta de su portada animada sin extensión, por ejemplo
-  `"assets/portadas/mi-nuevo-proyecto"`. Si la tiene, la tarjeta muestra el mini video en lugar
+  `"assets/portadas/mi-nuevo-proyecto"`. Si la tiene, la tarjeta muestra la grabación en lugar
   de la imagen.
 
 4. Toca **Commit changes**. En un minuto se ve en el sitio.
 
-## Portadas animadas
+## Portadas en video
 
-Cada proyecto tiene un mini video de 4 segundos que se repite: un teléfono o una ventana de
-navegador en 3D con capturas reales del proyecto, sobre un fondo de color en movimiento, todos con la
-misma letra (Bricolage Grotesque). Los videos solo corren mientras la tarjeta se ve en pantalla. Y
-al deslizar el dedo sobre una portada, gira en 3D y regresa con rebote; un deslizamiento rápido le
-da una vuelta completa. En la galería 3D de arriba, el proyecto que queda de frente también muestra su
-video.
+Cada proyecto tiene una grabación corta de la app o del sitio en uso, a pantalla completa y sin
+marco, que se repite sin cortes. Se arma con capturas reales tomadas mientras se usaba el sitio:
+entre una y otra la pantalla baja como al hacer scroll o cambia con un fundido, como al tocar un
+botón, y un círculo marca dónde se tocó. Los videos solo corren mientras la tarjeta se ve en
+pantalla. En la galería 3D de arriba, el proyecto que queda de frente también muestra su video.
+
+Dos portadas son distintas: la del mapa de Tegucigalpa recorre una captura real del mapa, y la de la
+investigación de machine learning es una ilustración con sus cifras, porque no tiene sitio público.
 
 Para hacer o rehacer portadas (necesita Python con Pillow y numpy, y ffmpeg):
 
-1. Pon las capturas del proyecto en `herramientas/capturas/` (de teléfono, unos 500 × 900; de
-   computadora, unos 1280 × 800).
-2. En `herramientas/portadas.py`, agrega el proyecto a `PROYECTOS` con su `id`, el aparato
-   (`telefono` o `navegador`) y los nombres de las capturas.
+1. Usa el sitio en una ventana de 1280 × 800 y toma una captura en cada paso. Guárdalas como
+   `herramientas/grabaciones/mi-nuevo-proyecto/01.jpg`, `02.jpg`, etc.
+2. En `herramientas/portadas.py`, agrega el proyecto a `GUIONES`: cada paso dice si se llega a él
+   con `scroll` o con `fundido` y, si quieres, el punto que se tocó.
 3. Corre `python3 herramientas/portadas.py mi-nuevo-proyecto` (sin nombre, rehace todas).
 4. Agrega `"portada": "assets/portadas/mi-nuevo-proyecto"` al proyecto en `data/portafolio.json`.
 
