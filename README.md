@@ -20,6 +20,8 @@ sin instalar nada.
 | `js/app.js` | Pinta los proyectos, los filtros, las habilidades, el visor 3D y las animaciones. |
 | `js/galeria3d.js` | La galería 3D de la portada (Three.js). |
 | `js/carteles.js` | Dibuja la portada de los proyectos que no tienen imagen. |
+| `LICENSE` | Aviso de derechos: todos los derechos reservados. |
+| `CREDITOS.md` | Licencias de lo que es de terceros (three.js, Motion, tipografías y datos de mapas). |
 
 Librerías que usa (se cargan solas desde jsDelivr): [Three.js](https://threejs.org) para el 3D y
 [Motion](https://motion.dev) para las animaciones.
@@ -78,6 +80,10 @@ pantalla. En la galería 3D de arriba, el proyecto que queda de frente también 
 
 Dos portadas son distintas: la del mapa de Tegucigalpa recorre una captura real del mapa, y la de la
 investigación de machine learning es una ilustración con sus cifras, porque no tiene sitio público.
+
+La del simulador cardiovascular 3D es una grabación cuadro por cuadro del simulador funcionando en un
+navegador, porque su escena 3D se mueve sola: el corazón late, se amplía, se corta y se ven las curvas.
+Ese video se graba aparte y no lo rehace `herramientas/portadas.py`.
 
 Para hacer o rehacer portadas (necesita Python con Pillow y numpy, y ffmpeg):
 
@@ -149,3 +155,9 @@ y abre `http://localhost:8000`.
 - Si un navegador no tiene 3D (WebGL), la portada muestra las capturas en lugar de la galería.
 - Algunos proyectos, como el panel OBD por Bluetooth, funcionan mejor abiertos en su propia pestaña
   (botón ↗ del visor).
+
+## Derechos
+
+Copyright (c) 2026 Claudia Isabel Figueroa. Todos los derechos reservados. Consulta [LICENSE](LICENSE).
+Que el código se pueda ver no da permiso para copiarlo ni usarlo. Los componentes de terceros
+conservan sus propias licencias, listadas en [CREDITOS.md](CREDITOS.md).

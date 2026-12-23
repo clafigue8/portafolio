@@ -236,7 +236,7 @@ def main():
         if pedidos and p["id"] not in pedidos:
             continue
         if p["id"] not in GUIONES and p["id"] not in RECORRIDOS:
-            print(f"sin grabación para {p['id']}")
+            print(f"{p['id']}: su video se graba aparte, no se rehace aquí")
             continue
         generar(p["id"])
 

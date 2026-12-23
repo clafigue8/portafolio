@@ -32,6 +32,7 @@
   "categorias": [
     "Energía",
     "Investigación",
+    "Simulación",
     "Telecomunicaciones",
     "Aprendizaje",
     "Electrónica",
@@ -68,6 +69,31 @@
       "demo": "https://simuladorfotovoltaico.online/",
       "repo": "https://github.com/clafigue8/Simulador-Fotovoltaico",
       "portada": "assets/portadas/simulador-fotovoltaico"
+    },
+    {
+      "id": "simulaciones-3d",
+      "nombre": "Simulador cardiovascular 3D",
+      "categoria": "Simulación",
+      "interactivo": true,
+      "destacado": true,
+      "anio": 2026,
+      "resumen": "Un corazón anatómico en 3D que late en tiempo real, movido por un modelo Windkessel. Antes de simular eliges un perfil clínico o ajustas cada parámetro.",
+      "detalles": [
+        "Modelo Windkessel de 2 y 3 elementos con las fases del ciclo cardíaco, ECG sintético y curvas de presión y flujo",
+        "Árboles vasculares fractales con la ley de Murray, capas anatómicas y corte frontal para ver las cavidades",
+        "Ocho perfiles, del adulto sano al shock hipovolémico, y experimentos guiados de predecir, probar y explicar",
+        "Primer módulo de un motor común de simulaciones 3D al que se le enchufan módulos nuevos"
+      ],
+      "tecnologias": [
+        "JavaScript",
+        "Three.js",
+        "Modelo Windkessel",
+        "Simulación en tiempo real"
+      ],
+      "color": "#E0445E",
+      "demo": "https://clafigue8.github.io/simulaciones-3d/modulos/cardiovascular/",
+      "repo": "https://github.com/clafigue8/simulaciones-3d",
+      "portada": "assets/portadas/simulaciones-3d"
     },
     {
       "id": "investigacion-ml-fv",
