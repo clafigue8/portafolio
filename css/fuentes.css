@@ -1,0 +1,32 @@
+/* Tipografías servidas desde el propio sitio (antes venían de Google Fonts).
+   Así el visitante no se conecta a Google y la página no espera a otro servidor.
+   Solo el alfabeto latino: los símbolos que falten los pone la fuente del sistema.
+   Licencia SIL Open Font License 1.1: ver assets/fuentes/LICENSE-*.txt y CREDITOS.md. */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("../assets/fuentes/bricolage-grotesque-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../assets/fuentes/inter-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fuentes/instrument-serif-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fuentes/instrument-serif-latin-italic.woff2") format("woff2");
+}

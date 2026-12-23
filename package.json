@@ -1,0 +1,15 @@
+{
+  "name": "portafolio",
+  "private": true,
+  "description": "Portafolio de Claudia Isabel Figueroa. Todos los derechos reservados.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "validar": "node herramientas/validar.mjs",
+    "construir": "node herramientas/construir.mjs",
+    "probar": "node --test pruebas/*.test.mjs",
+    "test": "node --test pruebas/*.test.mjs",
+    "servir": "node herramientas/construir.mjs && python3 -m http.server 8000 --directory _site"
+  }
+}

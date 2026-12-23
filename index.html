@@ -10,19 +10,32 @@
 <meta property="og:title" content="Claudia I. Figueroa · Portafolio">
 <meta property="og:description" content="Proyectos interactivos de energía solar, telecomunicaciones, aprendizaje y electrónica.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://clafigue8.github.io/portafolio/">
+<meta property="og:image" content="https://clafigue8.github.io/portafolio/assets/compartir.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Claudia I. Figueroa · Construyo herramientas que se pueden tocar">
+<meta property="og:locale" content="es_HN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Claudia I. Figueroa · Portafolio">
+<meta name="twitter:description" content="Proyectos interactivos de energía solar, telecomunicaciones, aprendizaje y electrónica.">
+<meta name="twitter:image" content="https://clafigue8.github.io/portafolio/assets/compartir.png">
+<link rel="canonical" href="https://clafigue8.github.io/portafolio/">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fuentes/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fuentes/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fuentes.css?v=20261223">
 <link rel="stylesheet" href="css/estilos.css?v=20261223">
 <script type="importmap">
 { "imports": {
-  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-  "motion": "https://cdn.jsdelivr.net/npm/motion@12.23.12/+esm"
+  "three": "./vendor/three/three.module.min.js",
+  "motion": "./vendor/motion/index.js"
 } }
 </script>
+<!-- datos-estructurados -->
 </head>
 <body>
+<a class="salto" href="#contenido">Saltar al contenido</a>
 <div class="grano" aria-hidden="true"></div>
 <div class="progreso" aria-hidden="true"><i></i></div>
 
@@ -38,7 +51,7 @@
   </nav>
 </header>
 
-<main>
+<main id="contenido" tabindex="-1">
   <!-- PORTADA -->
   <section class="portada" id="inicio">
     <div class="portada-texto">
@@ -79,7 +92,7 @@
       <h2 class="titulo-seccion">Desarrollos</h2>
       <p class="seccion-nota">Los interactivos se abren en 3D: gíralos, tócalos y pruébalos aquí mismo.</p>
     </div>
-    <div class="filtros" id="filtros" role="tablist" aria-label="Filtrar proyectos"></div>
+    <div class="filtros" id="filtros" role="group" aria-label="Filtrar proyectos"></div>
     <div class="rejilla" id="rejilla"></div>
   </section>
 
@@ -157,7 +170,7 @@
   </div>
 </div>
 
-<noscript><p class="sin-js">Este portafolio necesita JavaScript para mostrar los proyectos.</p></noscript>
+<noscript><p class="sin-js">La galería 3D, los filtros y las vistas previas necesitan JavaScript. La lista de proyectos se puede leer igual.</p></noscript>
 <script type="module" src="js/app.js?v=20261223"></script>
 </body>
 </html>

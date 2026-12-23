@@ -9,7 +9,7 @@
   --superficie: #FFFFFF;
   --tinta: #22112D;
   --tinta-2: #57425F;
-  --tinta-3: #8E7C98;
+  --tinta-3: #6E5C79;
   --violeta: #8B3FD9;
   --violeta-hondo: #5B1FA6;
   --violeta-claro: #EBDDFF;
@@ -19,6 +19,8 @@
   --linea: rgba(34, 17, 45, .09);
   --linea-fuerte: rgba(34, 17, 45, .16);
   --degradado: linear-gradient(115deg, #8B3FD9 0%, #C447C2 52%, #EC4C95 100%);
+  /* Misma idea, más oscura: para fondos con texto blanco encima (contraste AA). */
+  --degradado-texto: linear-gradient(115deg, #7A30C4 0%, #A8329F 52%, #C42A6E 100%);
   --sombra: 0 1px 2px rgba(60, 20, 90, .05), 0 12px 32px -12px rgba(91, 31, 166, .18);
   --sombra-alta: 0 2px 4px rgba(60, 20, 90, .06), 0 30px 70px -20px rgba(91, 31, 166, .35);
   --radio: 28px;
@@ -51,6 +53,12 @@ a { color: inherit; }
 button { font: inherit; color: inherit; }
 ::selection { background: var(--rosa-claro); color: var(--violeta-hondo); }
 :focus-visible { outline: 2px solid var(--violeta); outline-offset: 3px; border-radius: 8px; }
+/* Texto solo para lectores de pantalla. */
+.solo-lector { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+/* Enlace para saltar al contenido: aparece al usar Tab. */
+.salto { position: fixed; left: 12px; top: 12px; z-index: 1000; padding: 10px 16px; border-radius: 999px; background: var(--tinta); color: #fff; font-weight: 600; text-decoration: none; transform: translateY(-160%); transition: transform .2s; }
+.salto:focus { transform: translateY(0); }
+main:focus { outline: none; }
 svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
 /* Textura de grano muy suave (da acabado de papel, no de render) */
@@ -78,7 +86,7 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2
 .marca { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 600; letter-spacing: -.01em; }
 .marca-logo {
   display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%;
-  background: var(--degradado); color: #fff; font-family: var(--fuente-display); font-weight: 700; font-size: 13px; letter-spacing: .02em;
+  background: var(--degradado-texto); color: #fff; font-family: var(--fuente-display); font-weight: 700; font-size: 13px; letter-spacing: .02em;
 }
 .menu { display: flex; gap: 4px; }
 .menu a {
@@ -226,7 +234,7 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2
   background: rgba(255, 255, 255, .85); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
   font-size: 12px; font-weight: 600; color: var(--tinta); box-shadow: 0 4px 14px -6px rgba(34,17,45,.3);
 }
-.insignia i { width: 18px; height: 18px; border-radius: 50%; background: var(--degradado); display: grid; place-items: center; color: #fff; font-style: normal; font-size: 9px; font-weight: 800; }
+.insignia i { width: 18px; height: 18px; border-radius: 50%; background: var(--degradado-texto); display: grid; place-items: center; color: #fff; font-style: normal; font-size: 9px; font-weight: 800; }
 .tarjeta-cuerpo { padding: 22px 22px 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
 .tarjeta-cat { margin: 0; font-size: 12.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--c-texto, var(--violeta)); }
 .tarjeta h3 { margin: 0; font-family: var(--fuente-display); font-weight: 700; font-size: 1.55rem; line-height: 1.05; letter-spacing: -.03em; }
@@ -243,7 +251,7 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2
   font-size: 14px; font-weight: 600; text-decoration: none; transition: background .3s, transform .4s var(--suave), box-shadow .3s;
 }
 .boton-peq svg { font-size: 15px; }
-.boton-peq.lleno { background: var(--degradado); color: #fff; box-shadow: 0 10px 24px -10px rgba(197, 71, 194, .7); }
+.boton-peq.lleno { background: var(--degradado-texto); color: #fff; box-shadow: 0 10px 24px -10px rgba(197, 71, 194, .7); }
 .boton-peq.lleno:hover { transform: translateY(-1px); box-shadow: 0 14px 28px -10px rgba(197, 71, 194, .8); }
 .boton-peq.borde { background: transparent; box-shadow: inset 0 0 0 1px var(--linea-fuerte); color: var(--tinta); }
 .boton-peq.borde:hover { background: var(--fondo-2); }

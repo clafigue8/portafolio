@@ -31,11 +31,14 @@ export async function crearGaleria({ canvas, proyectos, alElegir, alCambiar }) {
 
   const maxAniso = renderer.capabilities.getMaxAnisotropy();
   const piezas = [];
+  // Las imágenes se piden todas a la vez (antes se esperaban una por una).
+  const imagenes = await Promise.all(proyectos.map(p => {
+    const foto = p.portada ? p.portada + '.jpg' : p.imagen;
+    return foto ? cargarImagen(foto).catch(() => null) : Promise.resolve(null);
+  }));
   for (let i = 0; i < n; i++) {
     const p = proyectos[i];
-    let img = null;
-    const foto = p.portada ? p.portada + '.jpg' : p.imagen;
-    if (foto) { try { img = await cargarImagen(foto); } catch { img = null; } }
+    const img = imagenes[i];
     // La portada ya trae su título; las demás imágenes lo reciben dibujado.
     const cartel = dibujarCartel(p, { ancho: 1024, alto: 640, img, redondeo: 40, conTitulo: !(p.portada && img) });
     const tex = new THREE.CanvasTexture(cartel);
