@@ -44,7 +44,7 @@ TINTA = (34, 17, 45)
 GUIONES = {
     "simulador-fotovoltaico": ["01", ("02", "scroll"), ("03", "scroll"), ("04", "fundido")],
     "teleclau": ["01", ("02", "scroll"), ("03", "fundido"), ("04", "fundido"), ("05", "fundido")],
-    "civic-obd": ["01", ("02", "fundido"), ("03", "fundido"), ("04", "fundido"), ("05", "scroll")],
+    "civic-obd": ["01", ("02", "fundido"), ("03", "fundido", (157, 614)), ("04", "fundido"), ("05", "scroll")],
     "learningall": ["01", ("02", "fundido"), ("03", "fundido"), ("04", "fundido")],
     "traductor-tecnico": ["01", ("02", "fundido"), ("03", "fundido")],
     "mi-musica": ["03", ("04", "fundido", (120, 708)), ("05", "fundido")],

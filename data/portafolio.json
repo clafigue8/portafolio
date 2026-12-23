@@ -72,28 +72,58 @@
     },
     {
       "id": "simulaciones-3d",
-      "nombre": "Simulador cardiovascular 3D",
+      "nombre": "Simulaciones 3D: corazón, neurona y cerebro",
       "categoria": "Simulación",
       "interactivo": true,
       "destacado": true,
       "anio": 2026,
-      "resumen": "Un corazón anatómico en 3D que late en tiempo real, movido por un modelo Windkessel. Antes de simular eliges un perfil clínico o ajustas cada parámetro.",
+      "resumen": "Motor común de simulaciones 3D con tres módulos: un corazón anatómico que late con un modelo Windkessel, una neurona piramidal que muestra su voltaje y un cerebro por zonas que produce ondas EEG.",
       "detalles": [
-        "Modelo Windkessel de 2 y 3 elementos con las fases del ciclo cardíaco, ECG sintético y curvas de presión y flujo",
-        "Árboles vasculares fractales con la ley de Murray, capas anatómicas y corte frontal para ver las cavidades",
-        "Ocho perfiles, del adulto sano al shock hipovolémico, y experimentos guiados de predecir, probar y explicar",
-        "Primer módulo de un motor común de simulaciones 3D al que se le enchufan módulos nuevos"
+        "Corazón: modelo Windkessel de 2 y 3 elementos, ECG sintético, curvas de presión y flujo, ocho perfiles clínicos y experimentos guiados",
+        "Neurona: 171 compartimentos con la ecuación del cable, canales de Na⁺, K⁺ y Ca²⁺, axón con mielina, sinapsis AMPA, NMDA y GABA y una red de 48 neuronas",
+        "Cerebro por zonas: lóbulos, cerebelo, tronco y estructuras profundas; 19 zonas con ondas EEG del modelo de Jansen y Rit en 11 estados",
+        "Sensores en vivo por Bluetooth: banda de pulso, ECG o EEG con ESP32, sensor muscular y termómetro",
+        "Motor común al que se le enchufan módulos nuevos"
       ],
       "tecnologias": [
         "JavaScript",
         "Three.js",
         "Modelo Windkessel",
-        "Simulación en tiempo real"
+        "Ecuación del cable",
+        "Modelo de Jansen y Rit",
+        "Web Bluetooth"
       ],
       "color": "#E0445E",
-      "demo": "https://clafigue8.github.io/simulaciones-3d/modulos/cardiovascular/",
+      "demo": "https://clafigue8.github.io/simulaciones-3d/",
       "repo": "https://github.com/clafigue8/simulaciones-3d",
       "portada": "assets/portadas/simulaciones-3d"
+    },
+    {
+      "id": "subestacion-3d",
+      "nombre": "Subestación eléctrica 3D",
+      "categoria": "Energía",
+      "interactivo": true,
+      "destacado": true,
+      "anio": 2026,
+      "resumen": "Simulador de una subestación de distribución en 3D, por defecto de 138/34,5 kV y 25 MVA, con fallas, protecciones y la lista de equipos para cotizar. También arma la subestación a partir de un diagrama unifilar en imagen o PDF.",
+      "detalles": [
+        "Patio completo en 3D: pararrayos, transformadores de potencial y de corriente, seccionadores, interruptores, transformador de potencia con corte del núcleo, barras, malla de tierra y blindaje",
+        "Cortocircuito trifásico y a tierra con componentes simétricas, relés 50/51 y 50N/51N con curva IEC, recierre 79 y diferencial 87T",
+        "Escenarios de hora pico, falla temporal y permanente, tormenta eléctrica con y sin pararrayos y maniobra de mantenimiento",
+        "Cotización: la lista de equipos sale de la configuración; precios y marcas se escriben o se pegan de una cotización, y se descarga en CSV",
+        "Lector de diagramas unifilares en el navegador, con OCR para fotos y PDF escaneados"
+      ],
+      "tecnologias": [
+        "JavaScript",
+        "Three.js",
+        "Componentes simétricas",
+        "Protecciones eléctricas",
+        "Tesseract.js"
+      ],
+      "color": "#F2A93B",
+      "demo": "https://clafigue8.github.io/subestacion-3d/",
+      "repo": "https://github.com/clafigue8/subestacion-3d",
+      "portada": "assets/portadas/subestacion-3d"
     },
     {
       "id": "investigacion-ml-fv",

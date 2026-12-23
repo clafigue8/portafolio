@@ -99,9 +99,10 @@ pantalla. En la galería 3D de arriba, el proyecto que queda de frente también 
 La portada de la investigación de machine learning es una ilustración con sus cifras, porque no
 tiene sitio público.
 
-Las del simulador cardiovascular 3D y del mapa 3D de Tegucigalpa son grabaciones cuadro por cuadro
-del sitio funcionando en un navegador, porque sus escenas 3D se mueven solas: el corazón late, se
-amplía y se corta; en el mapa se gira la ciudad y se vuela a «Las gradas más largas». Esos videos se
+Las de las simulaciones 3D, la subestación eléctrica y el mapa 3D de Tegucigalpa son grabaciones
+cuadro por cuadro del sitio funcionando en un navegador, porque sus escenas 3D se mueven solas: el
+corazón late, se amplía y se corta; en la subestación cae un rayo, ocurre un cortocircuito y se abre
+la cotización; en el mapa se gira la ciudad y se vuela a «Las gradas más largas». Esos videos se
 graban aparte y no los rehace `herramientas/portadas.py`.
 
 Para hacer o rehacer portadas (necesita Python con Pillow y numpy, y ffmpeg):
