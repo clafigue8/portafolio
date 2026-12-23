@@ -95,16 +95,12 @@ function tarjeta(p) {
       : '';
   const caja = p.portada ? 'tarjeta-plana' : (p.interactivo ? 'tarjeta-3d' : 'tarjeta-plana');
   const enlace = p.demo || p.repo;
-  const medio = p.interactivo
-    ? `<div class="tarjeta-medio" data-abrir role="button" tabindex="0" aria-label="Probar ${titulo} en 3D">
-         <span class="insignia"><i>3D</i>Interactivo</span>
+  const medio = (p.demo || p.repo)
+    ? `<div class="tarjeta-medio" data-elegir role="button" tabindex="0" aria-label="Opciones de ${titulo}">
+         ${p.interactivo ? '<span class="insignia"><i>3D</i>Interactivo</span>' : ''}
          <div class="${caja}">${medioInterno}</div>
        </div>`
-    : enlace
-      ? `<a class="tarjeta-medio" href="${esc(enlace)}" target="_blank" rel="noopener" aria-label="Abrir ${titulo}">
-           <div class="${caja}">${medioInterno}</div>
-         </a>`
-      : `<div class="tarjeta-medio"><div class="${caja}">${medioInterno}</div></div>`;
+    : `<div class="tarjeta-medio"><div class="${caja}">${medioInterno}</div></div>`;
 
   const detalles = (p.detalles || []).length
     ? `<ul class="tarjeta-detalles">${p.detalles.map(d => `<li>${esc(d)}</li>`).join('')}</ul>` : '';
@@ -133,6 +129,10 @@ function tarjeta(p) {
     $(p.interactivo ? '.tarjeta-3d' : '.tarjeta-plana', art).appendChild(lienzo);
   }
 
+  $$('[data-elegir]', art).forEach(b => {
+    b.addEventListener('click', () => elegirAccion(p));
+    b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); elegirAccion(p); } });
+  });
   $$('[data-abrir]', art).forEach(b => {
     b.addEventListener('click', () => abrirVisor(p));
     b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrirVisor(p); } });
@@ -315,6 +315,30 @@ function pintarCifras(datos) {
   });
 }
 
+// ---------- elegir: ver simulación o ir al sitio ----------
+let enfoqueAntesElegir = null;
+function elegirAccion(p) {
+  if (!p.demo) { window.open(p.repo, '_blank', 'noopener'); return; }
+  enfoqueAntesElegir = document.activeElement;
+  $('#elegir-titulo').textContent = p.nombre;
+  const sim = $('#elegir-simulacion');
+  sim.innerHTML = `${ICONO.cubo}${p.interactivo ? 'Ver simulación en 3D' : 'Ver vista previa'}`;
+  sim.onclick = () => { cerrarElegir(false); abrirVisor(p); };
+  const ir = $('#elegir-sitio');
+  ir.href = p.demo;
+  ir.innerHTML = `Ir al sitio${ICONO.flecha}`;
+  ir.onclick = () => cerrarElegir(false);
+  $('#elegir').hidden = false;
+  if (M) M.animate('.elegir-caja', { opacity: [0, 1], transform: ['translateY(24px)', 'translateY(0px)'] }, { duration: 0.35, ease: SUAVE });
+  sim.focus();
+}
+function cerrarElegir(devolver = true) {
+  $('#elegir').hidden = true;
+  if (devolver && enfoqueAntesElegir) enfoqueAntesElegir.focus();
+}
+document.addEventListener('click', e => { if (e.target.closest('[data-cerrar-elegir]')) cerrarElegir(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#elegir').hidden) cerrarElegir(); });
+
 // ---------- visor 3D ----------
 const visor = {
   p: null, abierto: false, usando: false, vista: 'celular',
@@ -473,7 +497,7 @@ async function prepararGaleria() {
     await crearGaleria({
       canvas: $('#galeria3d'),
       proyectos: lista,
-      alElegir: p => abrirVisor(p),
+      alElegir: p => elegirAccion(p),
       alCambiar: (p, i) => {
         nombre.innerHTML = `<span>${String(i + 1).padStart(2, '0')} / ${String(lista.length).padStart(2, '0')}</span><b>${esc(p.nombre)}</b>`;
         if (M) M.animate(nombre, { opacity: [0, 1], transform: ['translateY(8px)', 'translateY(0px)'] }, { duration: 0.5, ease: SUAVE });

@@ -110,6 +110,20 @@
   <a href="#inicio">Volver arriba ↑</a>
 </footer>
 
+<!-- ELEGIR: al tocar una portada -->
+<div class="elegir" id="elegir" hidden role="dialog" aria-modal="true" aria-labelledby="elegir-titulo">
+  <div class="elegir-fondo" data-cerrar-elegir></div>
+  <div class="elegir-caja">
+    <p class="elegir-cat">¿Qué quieres hacer?</p>
+    <h3 id="elegir-titulo"></h3>
+    <div class="elegir-botones">
+      <button class="boton-peq lleno" type="button" id="elegir-simulacion"></button>
+      <a class="boton-peq borde" id="elegir-sitio" target="_blank" rel="noopener"></a>
+    </div>
+    <button class="elegir-cancelar" type="button" data-cerrar-elegir>Cancelar</button>
+  </div>
+</div>
+
 <!-- VISOR 3D -->
 <div class="visor" id="visor" hidden role="dialog" aria-modal="true" aria-labelledby="visor-titulo">
   <div class="visor-fondo" data-cerrar></div>
