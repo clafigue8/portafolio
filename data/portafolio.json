@@ -2,9 +2,17 @@
   "perfil": {
     "nombre": "Claudia I. Figueroa",
     "titulo": "Ingeniera eléctrica en formación",
+    "propuesta": "Uno la ingeniería eléctrica con la programación para construir simuladores, modelos y herramientas web que puedes abrir, mover y probar.",
     "lugar": "Tegucigalpa, Honduras",
-    "correo": "",
+    "correo": "clafigue8@gmail.com",
     "presentacion": "Estudio Ingeniería Eléctrica en la UNAH. Construyo herramientas web interactivas y aplico machine learning a la energía solar, las telecomunicaciones y el aprendizaje.",
+    "intereses": [
+      "Energía solar fotovoltaica",
+      "Simulación y modelado matemático",
+      "Machine learning aplicado",
+      "Telecomunicaciones y redes",
+      "Automatización y control"
+    ],
     "estudios": [
       {
         "titulo": "Ingeniería Eléctrica",
@@ -23,6 +31,10 @@
       }
     ],
     "enlaces": [
+      {
+        "nombre": "LinkedIn",
+        "url": "https://www.linkedin.com/in/claudia-figueroa-b68a30379"
+      },
       {
         "nombre": "GitHub",
         "url": "https://github.com/clafigue8"
@@ -68,7 +80,14 @@
       "color": "#F2A33A",
       "demo": "https://simuladorfotovoltaico.online/",
       "repo": "https://github.com/clafigue8/Simulador-Fotovoltaico",
-      "portada": "assets/portadas/simulador-fotovoltaico"
+      "portada": "assets/portadas/simulador-fotovoltaico",
+      "validacion": {
+        "nivel": 2,
+        "modelo": "Modelo de un diodo con resistencias serie y paralelo (Villalva et al., 2009), ruptura en inversa (Bishop, 1988) y resistencia paralela proporcional a 1/G (De Soto et al., 2006). Se resuelve con Newton-Raphson protegido por bisección.",
+        "pruebas": "30 pruebas automáticas que pasan: ajuste a la hoja técnica en condiciones estándar (peor error 0.19 %), corriente de cortocircuito proporcional a la irradiancia, coeficientes de temperatura, conexión en serie y paralelo, sombra con diodos de bypass, balance de energía y calibres según el NEC.",
+        "limites": "Las pruebas revisan coherencia física y matemática. Todavía no se compara con mediciones de campo.",
+        "enlacePruebas": "https://github.com/clafigue8/Simulador-Fotovoltaico/blob/main/tests/run-tests.js"
+      }
     },
     {
       "id": "simulaciones-3d",
@@ -93,7 +112,13 @@
       "color": "#E0445E",
       "demo": "https://clafigue8.github.io/simulaciones-3d/modulos/cardiovascular/",
       "repo": "https://github.com/clafigue8/simulaciones-3d",
-      "portada": "assets/portadas/simulaciones-3d"
+      "portada": "assets/portadas/simulaciones-3d",
+      "validacion": {
+        "nivel": 1,
+        "modelo": "Modelo Windkessel de 2 y 3 elementos (C·dPc/dt = Q − Pc/R) integrado con Euler explícito. La presión del ventrículo es una curva por fases, no un modelo de elastancia variable.",
+        "pruebas": "Todavía no tiene pruebas automáticas ni comparación con valores de referencia.",
+        "limites": "Visualización educativa: muestra tendencias del ciclo cardíaco y no sirve para decisiones clínicas."
+      }
     },
     {
       "id": "investigacion-ml-fv",
@@ -121,7 +146,8 @@
       "color": "#E25D9C",
       "demo": "",
       "repo": "",
-      "portada": "assets/portadas/investigacion-ml-fv"
+      "portada": "assets/portadas/investigacion-ml-fv",
+      "nota": "Trabajo en desarrollo: los resultados todavía no están publicados ni revisados por otras personas."
     },
     {
       "id": "teleclau",
@@ -326,7 +352,8 @@
       "color": "#C266D9",
       "demo": "https://sweetieandpsycho.shop/",
       "repo": "https://github.com/clafigue8/Sweetieandpsycho-",
-      "portada": "assets/portadas/sweetie-and-psycho"
+      "portada": "assets/portadas/sweetie-and-psycho",
+      "grupo": "otros"
     },
     {
       "id": "glowin",
@@ -346,7 +373,8 @@
       "color": "#5E8F86",
       "demo": "https://glowinhn.shop/",
       "repo": "https://github.com/clafigue8/Glowinhn",
-      "portada": "assets/portadas/glowin"
+      "portada": "assets/portadas/glowin",
+      "grupo": "otros"
     },
     {
       "id": "guia-plc",
@@ -540,7 +568,8 @@
           "nombre": "Inglés",
           "estado": "aprendiendo"
         }
-      ]
+      ],
+      "tipo": "idiomas"
     },
     {
       "grupo": "Negocio",

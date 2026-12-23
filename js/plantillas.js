@@ -4,7 +4,7 @@
 //      (así lo leen buscadores, vistas previas de enlaces y quien no tiene JavaScript);
 //   2. js/app.js, que vuelve a pintar lo mismo en el navegador y le agrega la interactividad.
 // No usan `window` ni `document`: son funciones puras de datos → texto.
-import { esc, urlSegura, correoSeguro, clave, mezcla, aCss, textoLegible } from './utilidades.js';
+import { esc, urlSegura, correoSeguro, telefonoSeguro, clave, mezcla, aCss, textoLegible } from './utilidades.js';
 
 export const ICONO = {
   flecha: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>',
@@ -12,6 +12,11 @@ export const ICONO = {
   cubo: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></svg>',
   cerrar: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>'
 };
+
+/** Proyectos de la lista principal (todos menos los marcados con "grupo": "otros"). */
+export const principales = datos => (datos.proyectos || []).filter(p => p.grupo !== 'otros');
+/** Proyectos que van en la lista corta "Otros proyectos". */
+export const otros = datos => (datos.proyectos || []).filter(p => p.grupo === 'otros');
 
 /** ¿El proyecto usa esta tecnología? (sin importar mayúsculas) */
 export const usa = (p, tec) => (p.tecnologias || []).some(t => clave(t) === clave(tec));
@@ -52,7 +57,9 @@ export function htmlTarjeta(p) {
       <p class="tarjeta-cat">${esc(p.categoria)}${p.anio ? ` · ${esc(p.anio)}` : ''}</p>
       <h3>${titulo}</h3>
       <p class="tarjeta-resumen">${esc(p.resumen)}</p>
+      ${p.validacion ? htmlInsignia(p.validacion.nivel) : ''}
       ${detalles}
+      ${p.nota ? `<p class="tarjeta-nota">${esc(p.nota)}</p>` : ''}
       <div class="chips">${chips}</div>
       <div class="tarjeta-acciones">${acciones.join('')}</div>
     </div>
@@ -61,14 +68,14 @@ export function htmlTarjeta(p) {
 
 /** Categorías que tienen al menos un proyecto, en el orden de la lista y luego las nuevas. */
 export function categoriasUsadas(datos) {
-  const proyectos = datos.proyectos || [];
+  const proyectos = principales(datos);
   const cats = (datos.categorias || []).filter(c => proyectos.some(p => p.categoria === c));
   proyectos.forEach(p => { if (p.categoria && !cats.includes(p.categoria)) cats.push(p.categoria); });
   return cats;
 }
 
 export function htmlFiltros(datos, filtro = { tipo: 'todos', valor: '' }) {
-  const proyectos = datos.proyectos || [];
+  const proyectos = principales(datos);
   const cuenta = f => proyectos.filter(f).length;
   const botones = [
     { tipo: 'todos', valor: '', texto: 'Todos', n: proyectos.length },
@@ -85,53 +92,112 @@ export function htmlFiltros(datos, filtro = { tipo: 'todos', valor: '' }) {
   }).join('');
 }
 
-// ---------- habilidades ----------
-export function htmlLeyenda(datos) {
-  const estados = datos.estados || {};
-  const usados = new Set((datos.habilidades || []).flatMap(g => g.items.map(i => i.estado)));
-  return Object.entries(estados)
-    .filter(([k]) => usados.has(k))
-    .map(([k, v]) => `<span><i class="estado estado-${esc(k)}" aria-hidden="true"></i>${esc(v)}</span>`).join('');
+// ---------- simulaciones: niveles de validación ----------
+// La escala es la misma para todas las simulaciones. Un nivel solo se sube cuando existen las
+// pruebas que lo respaldan (ver docs/simulaciones.md).
+export const NIVELES = [
+  { n: 1, nombre: 'Ilustrativa', texto: 'Muestra la idea. No tiene pruebas automáticas.' },
+  { n: 2, nombre: 'Con pruebas de coherencia', texto: 'Pruebas automáticas de física y matemática que pasan.' },
+  { n: 3, nombre: 'Comparada con referencia', texto: 'Coincide con resultados publicados, con el error medido.' },
+  { n: 4, nombre: 'Validada con mediciones', texto: 'Comparada con datos reales medidos.' }
+];
+const nivel = n => NIVELES.find(x => x.n === n) || NIVELES[0];
+
+/** Medidor de 4 segmentos con el nivel escrito (el color nunca va solo). */
+export function htmlInsignia(n) {
+  const nv = nivel(n);
+  const segmentos = NIVELES.map(x => `<i${x.n <= nv.n ? ' class="lleno"' : ''}></i>`).join('');
+  return `<p class="validacion" data-nivel="${nv.n}"><span class="validacion-medidor" aria-hidden="true">${segmentos}</span>Nivel ${nv.n} de 4 · ${esc(nv.nombre)}</p>`;
 }
 
-export function htmlBento(datos) {
-  const estados = datos.estados || {};
-  const proyectos = datos.proyectos || [];
-  const grupos = datos.habilidades || [];
-  const resto = grupos.length - 2;
-  return grupos.map((g, i) => {
-    let clase = 'grupo';
-    if (i < 2) clase += ' ancho';
-    else if (resto % 3 === 2 && i >= grupos.length - 2) clase += ' ancho';
-    const estilo = resto % 3 === 1 && i === grupos.length - 1 ? ' style="grid-column: 1 / -1"' : '';
-    const items = g.items.map(h => {
-      const n = proyectos.filter(p => usa(p, h.nombre)).length;
-      const textoEstado = estados[h.estado] || h.estado;
-      // El punto de color se acompaña de texto oculto para lectores de pantalla.
-      const punto = `<i class="estado estado-${esc(h.estado)}" title="${esc(textoEstado)}" aria-hidden="true"></i><span class="solo-lector">${esc(textoEstado)}: </span>`;
-      return n
-        ? `<li><button class="habilidad" type="button" data-tec="${esc(h.nombre)}" title="Ver los proyectos donde uso ${esc(h.nombre)}">${punto}${esc(h.nombre)}<small><span class="solo-lector">, proyectos: </span>${n}</small></button></li>`
-        : `<li><span class="habilidad">${punto}${esc(h.nombre)}</span></li>`;
-    }).join('');
-    return `<div class="${clase}"${estilo}>
-      <div class="grupo-cabeza"><h3>${esc(g.grupo)}</h3><span class="grupo-cuenta">${g.items.length}</span></div>
-      <ul class="habilidades-lista">${items}</ul>
-    </div>`;
+export function htmlEscala() {
+  return NIVELES.map(x => `<li><strong>${x.n} · ${esc(x.nombre)}</strong><span>${esc(x.texto)}</span></li>`).join('');
+}
+
+/** Ficha técnica de cada proyecto que tiene "validacion". */
+export function htmlFichas(datos) {
+  return (datos.proyectos || []).filter(p => p.validacion).map(p => {
+    const v = p.validacion;
+    const demo = urlSegura(p.demo), repo = urlSegura(p.repo), pruebas = urlSegura(v.enlacePruebas);
+    const estilo = `--c: ${esc(p.color || '#8B3FD9')}; --c-claro: ${mezcla(p.color, 0.86)}; --c-texto: ${aCss(textoLegible(p.color))}`;
+    const filas = [['Modelo', v.modelo], ['Pruebas', v.pruebas], ['Límites', v.limites]]
+      .filter(([, t]) => t).map(([k, t]) => `<div><dt>${k}</dt><dd>${esc(t)}</dd></div>`).join('');
+    const acciones = [];
+    if (p.interactivo && demo) acciones.push(`<button class="boton-peq lleno" type="button" data-abrir>${ICONO.cubo}Probar</button>`);
+    if (repo) acciones.push(`<a class="boton-peq borde" href="${esc(repo)}" target="_blank" rel="noopener">${ICONO.codigo}Código</a>`);
+    if (pruebas) acciones.push(`<a class="boton-peq borde" href="${esc(pruebas)}" target="_blank" rel="noopener">Ver las pruebas${ICONO.flecha}</a>`);
+    return `<article class="ficha" data-id="${esc(p.id)}" style="${estilo}">
+      <p class="tarjeta-cat">${esc(p.categoria)}${p.anio ? ` · ${esc(p.anio)}` : ''}</p>
+      <h3>${esc(p.nombre)}</h3>
+      ${htmlInsignia(v.nivel)}
+      <dl class="ficha-datos">${filas}</dl>
+      <div class="tarjeta-acciones">${acciones.join('')}</div>
+    </article>`;
   }).join('');
 }
 
+// ---------- habilidades ----------
+// Se agrupan por nivel (no por área), para que se distinga lo que ya uso de lo que aprendo.
+// Cada columna toma los estados de data/portafolio.json; los grupos con "tipo": "idiomas" van
+// en la sección de formación.
+const COLUMNAS = [
+  { estado: 'uso', titulo: 'Tecnologías aplicadas' },
+  { estado: 'practicando', titulo: 'En práctica' },
+  { estado: 'aprendiendo', titulo: 'En aprendizaje' }
+];
+
+const gruposTecnicos = datos => (datos.habilidades || []).filter(g => g.tipo !== 'idiomas');
+
+function htmlHabilidad(h, datos) {
+  const n = principales(datos).filter(p => usa(p, h.nombre)).length;
+  return n
+    ? `<li><button class="habilidad" type="button" data-tec="${esc(h.nombre)}" title="Ver los proyectos donde uso ${esc(h.nombre)}">${esc(h.nombre)}<small><span class="solo-lector">, proyectos: </span>${n}</small></button></li>`
+    : `<li><span class="habilidad">${esc(h.nombre)}</span></li>`;
+}
+
+export function htmlNiveles(datos) {
+  const estados = datos.estados || {};
+  const grupos = gruposTecnicos(datos);
+  const columnas = [...COLUMNAS];
+  // Un estado nuevo que agregues en "estados" aparece como columna propia.
+  Object.keys(estados).forEach(k => {
+    if (k !== 'nativo' && !columnas.some(c => c.estado === k)) columnas.push({ estado: k, titulo: estados[k] });
+  });
+  const html = [];
+  const fundamentos = (datos.fundamentos || []).filter(Boolean);
+  if (fundamentos.length) {
+    html.push(`<div class="grupo nivel-col">
+      <div class="grupo-cabeza"><h3>Fundamentos académicos</h3><span class="grupo-cuenta">${fundamentos.length}</span></div>
+      <ul class="habilidades-lista">${fundamentos.map(f => `<li><span class="habilidad">${esc(f)}</span></li>`).join('')}</ul>
+    </div>`);
+  }
+  for (const c of columnas) {
+    const areas = grupos.map(g => ({ grupo: g.grupo, items: (g.items || []).filter(h => h.estado === c.estado) }))
+      .filter(a => a.items.length);
+    if (!areas.length) continue;
+    const total = areas.reduce((s, a) => s + a.items.length, 0);
+    // Una columna con muchas habilidades ocupa doble ancho y reparte sus áreas en dos.
+    const amplia = total > 12 ? ' amplia' : '';
+    html.push(`<div class="grupo nivel-col${amplia}" data-estado="${esc(c.estado)}">
+      <div class="grupo-cabeza"><h3><i class="estado estado-${esc(c.estado)}" aria-hidden="true"></i>${esc(c.titulo)}</h3><span class="grupo-cuenta">${total}</span></div>
+      <div class="nivel-areas">${areas.map(a => `<div class="nivel-bloque"><h4 class="nivel-area">${esc(a.grupo)}</h4><ul class="habilidades-lista">${a.items.map(h => htmlHabilidad(h, datos)).join('')}</ul></div>`).join('')}</div>
+    </div>`);
+  }
+  return html.join('');
+}
+
 export function htmlCinta(datos) {
-  const nombres = (datos.habilidades || []).flatMap(g => g.items.map(i => i.nombre));
+  const nombres = gruposTecnicos(datos).flatMap(g => g.items.map(i => i.nombre));
   const una = nombres.map(n => `<span>${esc(n)}</span>`).join('');
   return una + una; // dos veces para que la cinta se repita sin corte
 }
 
 export function cifras(datos) {
-  const proyectos = datos.proyectos || [];
+  const proyectos = principales(datos);
   return {
     proyectos: proyectos.length,
     interactivos: proyectos.filter(p => p.interactivo).length,
-    habilidades: (datos.habilidades || []).reduce((s, g) => s + g.items.length, 0)
+    simulaciones: (datos.proyectos || []).filter(p => p.validacion).length
   };
 }
 
@@ -145,6 +211,25 @@ export function htmlEstudios(perfil) {
     </div>`).join('');
 }
 
+export function htmlIntereses(perfil) {
+  return (perfil.intereses || []).filter(Boolean).map(i => `<li class="chip">${esc(i)}</li>`).join('');
+}
+
+export function htmlIdiomas(datos) {
+  const estados = datos.estados || {};
+  return (datos.habilidades || []).filter(g => g.tipo === 'idiomas')
+    .flatMap(g => g.items)
+    .map(h => `<li><strong>${esc(h.nombre)}</strong> <span>${esc(estados[h.estado] || h.estado)}</span></li>`).join('');
+}
+
+export function htmlOtros(datos) {
+  return otros(datos).map(p => {
+    const enlace = urlSegura(p.demo) || urlSegura(p.repo);
+    const nombre = enlace ? `<a href="${esc(enlace)}" target="_blank" rel="noopener">${esc(p.nombre)}${ICONO.flecha}</a>` : esc(p.nombre);
+    return `<li><span class="otros-cat">${esc(p.categoria)}</span><h3>${nombre}</h3><p>${esc(p.resumen)}</p></li>`;
+  }).join('');
+}
+
 export function htmlContacto(perfil) {
   const botones = (perfil.enlaces || [])
     .filter(e => urlSegura(e.url))
@@ -152,6 +237,21 @@ export function htmlContacto(perfil) {
   const correo = correoSeguro(perfil.correo);
   if (correo) botones.unshift(`<a class="boton boton-lleno iman" href="mailto:${esc(correo)}"><span>Escríbeme</span>${ICONO.flecha}</a>`);
   return botones.join('');
+}
+
+/** Correo y teléfono escritos, para poder copiarlos (los botones solo abren la app). */
+export function htmlContactoDatos(perfil) {
+  const partes = [];
+  const correo = correoSeguro(perfil.correo);
+  if (correo) partes.push(`<li><span>Correo</span><a href="mailto:${esc(correo)}">${esc(correo)}</a></li>`);
+  const tel = telefonoSeguro(perfil.telefono);
+  if (tel) partes.push(`<li><span>Teléfono</span><a href="tel:${esc(tel)}">${esc(String(perfil.telefono).trim())}</a></li>`);
+  return partes.join('');
+}
+
+/** Textos del perfil para los elementos con data-perfil. Si falta "propuesta", usa la presentación. */
+export function textosPerfil(perfil) {
+  return { ...perfil, propuesta: perfil.propuesta || perfil.presentacion };
 }
 
 export function iniciales(nombre) {
