@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Claudia I. Figueroa · Portafolio</title>
+<meta name="claude:search" content="Portafolio personal de una estudiante de ingeniería eléctrica, con sus proyectos web interactivos y sus habilidades. Una galería 3D que se gira con el dedo muestra los proyectos, y cada uno se puede probar dentro de un celular o una pantalla en 3D. Colores lila y rosa claros, tipografía grande y animaciones suaves.">
+<meta name="description" content="Portafolio de Claudia I. Figueroa: proyectos interactivos de energía solar, telecomunicaciones, aprendizaje y electrónica, y las habilidades que voy sumando.">
+<meta name="theme-color" content="#FBF6FF">
+<meta property="og:title" content="Claudia I. Figueroa · Portafolio">
+<meta property="og:description" content="Proyectos interactivos de energía solar, telecomunicaciones, aprendizaje y electrónica.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilos.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "motion": "https://cdn.jsdelivr.net/npm/motion@12.23.12/+esm"
+} }
+</script>
+</head>
+<body>
+<div class="grano" aria-hidden="true"></div>
+<div class="progreso" aria-hidden="true"><i></i></div>
+
+<header class="barra">
+  <a class="marca" href="#inicio" aria-label="Inicio">
+    <span class="marca-logo" aria-hidden="true">CF</span>
+    <span class="marca-nombre" data-perfil="nombre">Claudia I. Figueroa</span>
+  </a>
+  <nav class="menu" aria-label="Secciones">
+    <a href="#proyectos">Proyectos</a>
+    <a href="#habilidades">Habilidades</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+</header>
+
+<main>
+  <!-- PORTADA -->
+  <section class="portada" id="inicio">
+    <div class="portada-texto">
+      <p class="etiqueta revelar"><span class="punto"></span><span data-perfil="titulo">Ingeniera eléctrica en formación</span> · <span data-perfil="lugar">Tegucigalpa</span></p>
+      <h1 class="titular" aria-label="Construyo herramientas que se pueden tocar.">
+        <span class="linea"><span>Construyo</span></span>
+        <span class="linea"><span>herramientas</span></span>
+        <span class="linea"><span>que se pueden <em>tocar.</em></span></span>
+      </h1>
+      <p class="intro revelar" data-perfil="presentacion"></p>
+      <div class="acciones revelar">
+        <a class="boton boton-lleno iman" href="#proyectos"><span>Ver proyectos</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+        <a class="boton boton-borde iman" id="enlace-github" href="https://github.com/clafigue8" target="_blank" rel="noopener"><span>GitHub</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      </div>
+      <dl class="cifras revelar">
+        <div><dt>Proyectos</dt><dd data-cifra="proyectos">0</dd></div>
+        <div><dt>Interactivos</dt><dd data-cifra="interactivos">0</dd></div>
+        <div><dt>Habilidades</dt><dd data-cifra="habilidades">0</dd></div>
+      </dl>
+    </div>
+
+    <div class="escena" id="escena">
+      <canvas id="galeria3d" aria-label="Galería 3D de mis proyectos interactivos. Arrastra para girarla y toca un proyecto para verlo."></canvas>
+      <div class="escena-pista"><span class="pista-icono" aria-hidden="true"></span>Arrastra para girar · toca un proyecto</div>
+      <div class="escena-nombre" id="escena-nombre" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- CINTA -->
+  <div class="cinta" aria-hidden="true"><div class="cinta-pista" id="cinta"></div></div>
+
+  <!-- PROYECTOS -->
+  <section class="seccion" id="proyectos">
+    <div class="seccion-cabeza">
+      <p class="numero">01</p>
+      <h2 class="titulo-seccion">Desarrollos</h2>
+      <p class="seccion-nota">Los interactivos se abren en 3D: gíralos, tócalos y pruébalos aquí mismo.</p>
+    </div>
+    <div class="filtros" id="filtros" role="tablist" aria-label="Filtrar proyectos"></div>
+    <div class="rejilla" id="rejilla"></div>
+  </section>
+
+  <!-- HABILIDADES -->
+  <section class="seccion" id="habilidades">
+    <div class="seccion-cabeza">
+      <p class="numero">02</p>
+      <h2 class="titulo-seccion">Habilidades</h2>
+      <p class="seccion-nota">Lo que ya uso en mis proyectos y lo que estoy aprendiendo. Crece conmigo.</p>
+    </div>
+    <div class="leyenda" id="leyenda"></div>
+    <div class="bento" id="bento"></div>
+  </section>
+
+  <!-- ESTUDIOS + CONTACTO -->
+  <section class="seccion cierre" id="contacto">
+    <div class="estudios" id="estudios"></div>
+    <div class="contacto">
+      <p class="numero">03</p>
+      <h2 class="titulo-grande">¿Construimos algo <em>juntos?</em></h2>
+      <div class="contacto-enlaces" id="contacto-enlaces"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <span>© <span id="anio"></span> <span data-perfil="nombre">Claudia I. Figueroa</span></span>
+  <a href="#inicio">Volver arriba ↑</a>
+</footer>
+
+<!-- VISOR 3D -->
+<div class="visor" id="visor" hidden role="dialog" aria-modal="true" aria-labelledby="visor-titulo">
+  <div class="visor-fondo" data-cerrar></div>
+  <div class="visor-caja">
+    <div class="visor-barra">
+      <div class="visor-info">
+        <p class="visor-cat" id="visor-cat"></p>
+        <h3 id="visor-titulo"></h3>
+      </div>
+      <div class="visor-botones">
+        <div class="interruptor" role="group" aria-label="Tamaño de pantalla">
+          <button type="button" data-vista="celular" class="activo">Celular</button>
+          <button type="button" data-vista="escritorio">Escritorio</button>
+        </div>
+        <a class="boton-icono" id="visor-abrir" target="_blank" rel="noopener" aria-label="Abrir en una pestaña nueva">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        <button class="boton-icono" type="button" data-cerrar aria-label="Cerrar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+    </div>
+    <div class="visor-escenario" id="visor-escenario">
+      <div class="dispositivo" id="dispositivo" data-vista="celular">
+        <div class="dispositivo-marco">
+          <div class="dispositivo-pantalla" id="pantalla">
+            <div class="pantalla-carga"><span></span>Cargando…</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="visor-pista" id="visor-pista">Arrastra el borde para girarlo en 3D · toca la pantalla para usarlo</p>
+  </div>
+</div>
+
+<noscript><p class="sin-js">Este portafolio necesita JavaScript para mostrar los proyectos.</p></noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
