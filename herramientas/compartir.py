@@ -70,9 +70,9 @@ def main():
     d = ImageDraw.Draw(img)
     x = 80
     d.text((x, 92), f"{perfil['nombre']}  ·  {perfil['titulo']}", font=peque, fill=TINTA_2)
-    d.text((x, 160), "Construyo", font=grande, fill=TINTA)
-    d.text((x, 262), "herramientas que", font=grande, fill=TINTA)
-    linea = degradado_texto("se pueden tocar.", grande, (VIOLETA, ROSA))
+    d.text((x, 160), "Estos son", font=grande, fill=TINTA)
+    d.text((x, 262), "mis trabajos", font=grande, fill=TINTA)
+    linea = degradado_texto("con IA.", grande, (VIOLETA, ROSA))
     img.alpha_composite(linea, (x, 364))
     d.text((x, 520), "Energía solar · Simulación · Telecomunicaciones · Machine learning", font=media, fill=TINTA_2)
 

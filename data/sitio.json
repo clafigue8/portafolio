@@ -6,7 +6,6 @@
   "imagenCompartir": "assets/compartir.png",
   "autora": {
     "nombreCompleto": "Claudia Isabel Figueroa",
-    "ocupacion": "Estudiante de Ingeniería Eléctrica",
     "universidad": "Universidad Nacional Autónoma de Honduras"
   },
   "publicar": ["index.html", "404.html", "css", "js", "data", "assets", "vendor", "CREDITOS.md", ".nojekyll"]

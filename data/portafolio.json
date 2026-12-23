@@ -1,21 +1,11 @@
 {
   "perfil": {
     "nombre": "Claudia I. Figueroa",
-    "titulo": "Ingeniera eléctrica en formación",
+    "titulo": "Mis trabajos con IA",
     "lugar": "Tegucigalpa, Honduras",
     "correo": "",
-    "presentacion": "Estudio Ingeniería Eléctrica en la UNAH. Construyo herramientas web interactivas y aplico machine learning a la energía solar, las telecomunicaciones y el aprendizaje.",
+    "presentacion": "Estos son mis trabajos con IA: herramientas web interactivas, simulaciones en 3D y machine learning aplicado a la energía solar, las telecomunicaciones y el aprendizaje.",
     "estudios": [
-      {
-        "titulo": "Ingeniería Eléctrica",
-        "lugar": "Universidad Nacional Autónoma de Honduras (UNAH)",
-        "estado": "Último periodo"
-      },
-      {
-        "titulo": "Escuela de Teoría y Aplicaciones de Machine Learning",
-        "lugar": "ICTP · Física sin Fronteras, en la UNAH",
-        "estado": "Terminado · 2026"
-      },
       {
         "titulo": "Generative AI Leader de Google",
         "lugar": "Ruta de IA del programa Talent Up",
@@ -53,7 +43,7 @@
       "detalles": [
         "Casa, edificio, nave industrial, gasolinera o parque solar en 3D, con el sol en su trayectoria real",
         "Modelo de un diodo, curvas I-V y MPPT, baterías y diagrama unifilar",
-        "Proyecto del Seminario de Investigación de Ingeniería Eléctrica, UNAH"
+        "Proyecto del Seminario de Investigación, UNAH"
       ],
       "tecnologias": [
         "JavaScript",

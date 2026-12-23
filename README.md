@@ -148,7 +148,7 @@ agrega una línea en `"enlaces"`:
 { "nombre": "LinkedIn", "url": "https://www.linkedin.com/in/..." }
 ```
 
-El titular grande de la portada («Construyo herramientas que se pueden tocar.») está en `index.html`.
+El titular grande de la portada («Estos son mis trabajos con IA.») está en `index.html`.
 
 ## Publicarlo con GitHub Pages
 
