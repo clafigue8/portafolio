@@ -4,17 +4,42 @@
     "titulo": "Ingeniera eléctrica en formación",
     "lugar": "Tegucigalpa, Honduras",
     "correo": "",
-    "presentacion": "Estudio Ingeniería Eléctrica en la UNAH y construyo herramientas web interactivas para la energía solar, las telecomunicaciones y el aprendizaje.",
+    "presentacion": "Estudio Ingeniería Eléctrica en la UNAH. Construyo herramientas web interactivas y aplico machine learning a la energía solar, las telecomunicaciones y el aprendizaje.",
     "estudios": [
-      { "titulo": "Ingeniería Eléctrica", "lugar": "Universidad Nacional Autónoma de Honduras (UNAH)", "estado": "Último periodo" }
+      {
+        "titulo": "Ingeniería Eléctrica",
+        "lugar": "Universidad Nacional Autónoma de Honduras (UNAH)",
+        "estado": "Último periodo"
+      },
+      {
+        "titulo": "Escuela de Teoría y Aplicaciones de Machine Learning",
+        "lugar": "ICTP · Física sin Fronteras, en la UNAH",
+        "estado": "Terminado · 2026"
+      },
+      {
+        "titulo": "Generative AI Leader de Google",
+        "lugar": "Ruta de IA del programa Talent Up",
+        "estado": "En curso"
+      }
     ],
     "enlaces": [
-      { "nombre": "GitHub", "url": "https://github.com/clafigue8" }
+      {
+        "nombre": "GitHub",
+        "url": "https://github.com/clafigue8"
+      }
     ]
   },
-
-  "categorias": ["Energía", "Telecomunicaciones", "Aprendizaje", "Electrónica", "Mapas y 3D", "Herramientas", "Tiendas en línea", "Ingeniería"],
-
+  "categorias": [
+    "Energía",
+    "Investigación",
+    "Telecomunicaciones",
+    "Aprendizaje",
+    "Electrónica",
+    "Mapas y 3D",
+    "Herramientas",
+    "Tiendas en línea",
+    "Ingeniería"
+  ],
   "proyectos": [
     {
       "id": "simulador-fotovoltaico",
@@ -29,31 +54,75 @@
         "Modelo de un diodo, curvas I-V y MPPT, baterías y diagrama unifilar",
         "Proyecto del Seminario de Investigación de Ingeniería Eléctrica, UNAH"
       ],
-      "tecnologias": ["JavaScript", "Three.js", "PWA", "Firebase", "Modelo de un diodo", "PVGIS", "NEC 690"],
+      "tecnologias": [
+        "JavaScript",
+        "Three.js",
+        "PWA",
+        "Firebase",
+        "Modelo de un diodo",
+        "PVGIS",
+        "NEC 690"
+      ],
       "imagen": "assets/proyectos/simulador-fotovoltaico.jpg",
       "color": "#F2A33A",
       "demo": "https://simuladorfotovoltaico.online/",
-      "repo": "https://github.com/clafigue8/Simulador-Fotovoltaico"
+      "repo": "https://github.com/clafigue8/Simulador-Fotovoltaico",
+      "portada": "assets/portadas/simulador-fotovoltaico"
+    },
+    {
+      "id": "investigacion-ml-fv",
+      "nombre": "Machine learning para sistemas fotovoltaicos aislados",
+      "categoria": "Investigación",
+      "interactivo": false,
+      "destacado": true,
+      "anio": 2026,
+      "resumen": "Mi investigación: un simulador web de sistemas fotovoltaicos aislados con seis funciones de machine learning para diseñar, diagnosticar y pronosticar.",
+      "detalles": [
+        "Diseño óptimo con un modelo sustituto k-NN entrenado con 2,100 simulaciones (R² = 0.976)",
+        "Zonas solares de Honduras con PCA y k-means, y diseño por riesgo con Monte Carlo",
+        "Diagnóstico con random forest (97.6 % de exactitud), calibración con datos medidos y pronóstico con red neuronal"
+      ],
+      "tecnologias": [
+        "Machine Learning",
+        "k-NN y random forest",
+        "PCA y k-means",
+        "Simulación Monte Carlo",
+        "Redes neuronales",
+        "JavaScript"
+      ],
+      "imagen": "",
+      "motivo": "sol",
+      "color": "#E25D9C",
+      "demo": "",
+      "repo": "",
+      "portada": "assets/portadas/investigacion-ml-fv"
     },
     {
       "id": "teleclau",
-      "nombre": "TeleClau",
+      "nombre": "NetLab2.0",
       "categoria": "Telecomunicaciones",
       "interactivo": true,
       "destacado": true,
       "anio": 2026,
-      "resumen": "App para aprender telecomunicaciones de principio a fin, de las señales y el ruido a 5G, la fibra y las redes IP. Funciona sin conexión y se instala en el celular.",
+      "resumen": "App para aprender redes y telecomunicaciones con las manos, de las señales y el ruido a 5G, la fibra y las redes empresariales. Funciona sin conexión y se instala en el celular.",
       "detalles": [
-        "37 módulos en 6 fases, con teoría, fórmulas, ejemplos y tests",
-        "Laboratorio con 27 simuladores, entre ellos un router estilo Cisco IOS con 2 routers, 2 PC y 9 misiones",
+        "48 temas en 7 fases, cada uno con lectura, preguntas para pensar, laboratorio y test",
+        "Laboratorios de switches y de routers estilo Cisco IOS",
         "Test diagnóstico adaptativo y repaso espaciado"
       ],
-      "tecnologias": ["JavaScript", "PWA", "Cisco IOS", "OSPF", "Subredes y VLSM"],
+      "tecnologias": [
+        "JavaScript",
+        "PWA",
+        "Cisco IOS",
+        "OSPF",
+        "Subredes y VLSM"
+      ],
       "imagen": "",
       "motivo": "ondas",
       "color": "#7C5CFF",
       "demo": "https://clafigue8.github.io/TelecomunicacionesClau/",
-      "repo": "https://github.com/clafigue8/TelecomunicacionesClau"
+      "repo": "https://github.com/clafigue8/TelecomunicacionesClau",
+      "portada": "assets/portadas/teleclau"
     },
     {
       "id": "tegucigalpa-3d",
@@ -68,11 +137,17 @@
         "Imagen satelital Copernicus Sentinel",
         "Carro modelado a mano, inspirado en un Honda Civic 2012"
       ],
-      "tecnologias": ["Three.js", "JavaScript", "OpenStreetMap", "Datos abiertos"],
+      "tecnologias": [
+        "Three.js",
+        "JavaScript",
+        "OpenStreetMap",
+        "Datos abiertos"
+      ],
       "imagen": "assets/proyectos/tegucigalpa-3d.jpg",
       "color": "#3FA37A",
       "demo": "https://clafigue8.github.io/tegucigalpa-3d/",
-      "repo": "https://github.com/clafigue8/tegucigalpa-3d"
+      "repo": "https://github.com/clafigue8/tegucigalpa-3d",
+      "portada": "assets/portadas/tegucigalpa-3d"
     },
     {
       "id": "civic-obd",
@@ -87,12 +162,19 @@
         "Datos en vivo con un adaptador ELM327 Bluetooth LE, simulación o registro CSV",
         "Firmware para ESP32 con 4 sensores ultrasónicos JSN-SR04T"
       ],
-      "tecnologias": ["JavaScript", "Web Bluetooth", "ESP32", "Arduino", "OBD-II"],
+      "tecnologias": [
+        "JavaScript",
+        "Web Bluetooth",
+        "ESP32",
+        "Arduino",
+        "OBD-II"
+      ],
       "imagen": "",
       "motivo": "medidor",
       "color": "#E5484D",
       "demo": "https://clafigue8.github.io/civic-obd/",
-      "repo": "https://github.com/clafigue8/civic-obd"
+      "repo": "https://github.com/clafigue8/civic-obd",
+      "portada": "assets/portadas/civic-obd"
     },
     {
       "id": "learningall",
@@ -107,12 +189,18 @@
         "Test adaptativo, repetición espaciada, dictados y vocabulario con sistema Leitner",
         "Cuentas opcionales con Firebase para seguir desde cualquier dispositivo"
       ],
-      "tecnologias": ["JavaScript", "PWA", "Firebase", "API de Claude"],
+      "tecnologias": [
+        "JavaScript",
+        "PWA",
+        "Firebase",
+        "API de Claude"
+      ],
       "imagen": "",
       "motivo": "letras",
       "color": "#2F7CF6",
       "demo": "https://clafigue8.github.io/InglesTest/",
-      "repo": "https://github.com/clafigue8/InglesTest"
+      "repo": "https://github.com/clafigue8/InglesTest",
+      "portada": "assets/portadas/learningall"
     },
     {
       "id": "traductor-tecnico",
@@ -127,12 +215,19 @@
         "Áreas técnicas y registro: documentación, email, commits, tickets",
         "Glosario personal con importación y exportación CSV"
       ],
-      "tecnologias": ["JavaScript", "API de Claude", "OCR", "Síntesis de voz"],
+      "tecnologias": [
+        "JavaScript",
+        "IA generativa",
+        "API de Claude",
+        "OCR",
+        "Síntesis de voz"
+      ],
       "imagen": "",
       "motivo": "burbujas",
       "color": "#0EA5A4",
       "demo": "https://clafigue8.github.io/traductor-tecnico/",
-      "repo": "https://github.com/clafigue8/traductor-tecnico"
+      "repo": "https://github.com/clafigue8/traductor-tecnico",
+      "portada": "assets/portadas/traductor-tecnico"
     },
     {
       "id": "mi-musica",
@@ -147,12 +242,17 @@
         "Playlists, álbumes y artistas",
         "Funciona sin conexión"
       ],
-      "tecnologias": ["JavaScript", "PWA", "IndexedDB"],
+      "tecnologias": [
+        "JavaScript",
+        "PWA",
+        "IndexedDB"
+      ],
       "imagen": "",
       "motivo": "disco",
       "color": "#D9468F",
       "demo": "https://clafigue8.github.io/Mimusica/",
-      "repo": "https://github.com/clafigue8/Mimusica"
+      "repo": "https://github.com/clafigue8/Mimusica",
+      "portada": "assets/portadas/mi-musica"
     },
     {
       "id": "code-arbiter",
@@ -167,12 +267,18 @@
         "Compatible con modelos locales y de pago",
         "Presupuesto mensual y reporte de cada evaluación"
       ],
-      "tecnologias": ["Python", "JavaScript", "LLM"],
+      "tecnologias": [
+        "IA generativa",
+        "Python",
+        "JavaScript",
+        "LLM"
+      ],
       "imagen": "",
       "motivo": "codigo",
       "color": "#6D5DD3",
       "demo": "https://clafigue8.github.io/code-arbiter/",
-      "repo": "https://github.com/clafigue8/code-arbiter"
+      "repo": "https://github.com/clafigue8/code-arbiter",
+      "portada": "assets/portadas/code-arbiter"
     },
     {
       "id": "sweetie-and-psycho",
@@ -183,11 +289,16 @@
       "anio": 2026,
       "resumen": "Mi tienda de accesorios en línea, con dominio propio y un panel de administración para productos, colecciones, colores y pedidos por WhatsApp.",
       "detalles": [],
-      "tecnologias": ["JavaScript", "GitHub Pages", "Comercio electrónico"],
+      "tecnologias": [
+        "JavaScript",
+        "GitHub Pages",
+        "Comercio electrónico"
+      ],
       "imagen": "assets/proyectos/sweetie-and-psycho.jpg",
       "color": "#C266D9",
       "demo": "https://sweetieandpsycho.shop/",
-      "repo": "https://github.com/clafigue8/Sweetieandpsycho-"
+      "repo": "https://github.com/clafigue8/Sweetieandpsycho-",
+      "portada": "assets/portadas/sweetie-and-psycho"
     },
     {
       "id": "glowin",
@@ -198,11 +309,16 @@
       "anio": 2026,
       "resumen": "Tienda en línea de lentes con protección de luz azul y UV, con panel de administración y pedidos por correo.",
       "detalles": [],
-      "tecnologias": ["JavaScript", "GitHub Pages", "Comercio electrónico"],
+      "tecnologias": [
+        "JavaScript",
+        "GitHub Pages",
+        "Comercio electrónico"
+      ],
       "imagen": "assets/proyectos/glowin.jpg",
       "color": "#5E8F86",
       "demo": "https://glowinhn.shop/",
-      "repo": "https://github.com/clafigue8/Glowinhn"
+      "repo": "https://github.com/clafigue8/Glowinhn",
+      "portada": "assets/portadas/glowin"
     },
     {
       "id": "guia-plc",
@@ -213,82 +329,201 @@
       "anio": 2026,
       "resumen": "Ejercicios de automatización con PLC resueltos paso a paso con Grafcet, Ladder, compuertas, ecuaciones y alambrado.",
       "detalles": [],
-      "tecnologias": ["PLC", "Grafcet", "Ladder"],
+      "tecnologias": [
+        "PLC",
+        "Grafcet",
+        "Ladder"
+      ],
       "imagen": "",
       "motivo": "circuito",
       "color": "#8A5CF6",
       "demo": "https://clafigue8.github.io/Control-de-M-quinas-IE-812-UNAH/guia-ejercicios/",
-      "repo": "https://github.com/clafigue8/Control-de-M-quinas-IE-812-UNAH"
+      "repo": "https://github.com/clafigue8/Control-de-M-quinas-IE-812-UNAH",
+      "portada": "assets/portadas/guia-plc"
     }
   ],
-
   "habilidades": [
     {
       "grupo": "Desarrollo web",
       "items": [
-        { "nombre": "HTML y CSS", "estado": "uso" },
-        { "nombre": "JavaScript", "estado": "uso" },
-        { "nombre": "Three.js", "estado": "uso" },
-        { "nombre": "PWA", "estado": "uso" },
-        { "nombre": "Firebase", "estado": "uso" },
-        { "nombre": "Web Bluetooth", "estado": "uso" },
-        { "nombre": "Git y GitHub", "estado": "uso" },
-        { "nombre": "GitHub Pages", "estado": "uso" }
+        {
+          "nombre": "HTML y CSS",
+          "estado": "uso"
+        },
+        {
+          "nombre": "JavaScript",
+          "estado": "uso"
+        },
+        {
+          "nombre": "Three.js",
+          "estado": "uso"
+        },
+        {
+          "nombre": "PWA",
+          "estado": "uso"
+        },
+        {
+          "nombre": "Firebase",
+          "estado": "uso"
+        },
+        {
+          "nombre": "Web Bluetooth",
+          "estado": "uso"
+        },
+        {
+          "nombre": "Git y GitHub",
+          "estado": "uso"
+        },
+        {
+          "nombre": "GitHub Pages",
+          "estado": "uso"
+        }
       ]
     },
     {
-      "grupo": "Programación e IA",
+      "grupo": "Machine Learning e IA",
       "items": [
-        { "nombre": "Python", "estado": "aprendiendo" },
-        { "nombre": "API de Claude", "estado": "uso" },
-        { "nombre": "LLM", "estado": "practicando" }
+        {
+          "nombre": "Machine Learning",
+          "estado": "uso"
+        },
+        {
+          "nombre": "k-NN y random forest",
+          "estado": "uso"
+        },
+        {
+          "nombre": "PCA y k-means",
+          "estado": "uso"
+        },
+        {
+          "nombre": "Simulación Monte Carlo",
+          "estado": "uso"
+        },
+        {
+          "nombre": "Redes neuronales",
+          "estado": "practicando"
+        },
+        {
+          "nombre": "IA generativa",
+          "estado": "aprendiendo"
+        },
+        {
+          "nombre": "API de Claude",
+          "estado": "uso"
+        },
+        {
+          "nombre": "LLM",
+          "estado": "practicando"
+        }
+      ]
+    },
+    {
+      "grupo": "Programación",
+      "items": [
+        {
+          "nombre": "Python",
+          "estado": "aprendiendo"
+        }
       ]
     },
     {
       "grupo": "Energía solar",
       "items": [
-        { "nombre": "Diseño de sistemas fotovoltaicos", "estado": "uso" },
-        { "nombre": "Modelo de un diodo", "estado": "uso" },
-        { "nombre": "PSIM", "estado": "uso" },
-        { "nombre": "PVGIS", "estado": "uso" },
-        { "nombre": "NEC 690", "estado": "practicando" }
+        {
+          "nombre": "Diseño de sistemas fotovoltaicos",
+          "estado": "uso"
+        },
+        {
+          "nombre": "Modelo de un diodo",
+          "estado": "uso"
+        },
+        {
+          "nombre": "PSIM",
+          "estado": "uso"
+        },
+        {
+          "nombre": "PVGIS",
+          "estado": "uso"
+        },
+        {
+          "nombre": "NEC 690",
+          "estado": "practicando"
+        }
       ]
     },
     {
       "grupo": "Redes y telecomunicaciones",
       "items": [
-        { "nombre": "Modelo OSI y TCP/IP", "estado": "aprendiendo" },
-        { "nombre": "Cisco IOS", "estado": "practicando" },
-        { "nombre": "OSPF", "estado": "practicando" },
-        { "nombre": "Subredes y VLSM", "estado": "practicando" }
+        {
+          "nombre": "Modelo OSI y TCP/IP",
+          "estado": "aprendiendo"
+        },
+        {
+          "nombre": "Cisco IOS",
+          "estado": "practicando"
+        },
+        {
+          "nombre": "OSPF",
+          "estado": "practicando"
+        },
+        {
+          "nombre": "Subredes y VLSM",
+          "estado": "practicando"
+        }
       ]
     },
     {
       "grupo": "Electrónica y control",
       "items": [
-        { "nombre": "ESP32", "estado": "uso" },
-        { "nombre": "Arduino", "estado": "uso" },
-        { "nombre": "OBD-II", "estado": "uso" },
-        { "nombre": "PLC", "estado": "uso" },
-        { "nombre": "Grafcet", "estado": "uso" },
-        { "nombre": "Ladder", "estado": "uso" }
+        {
+          "nombre": "ESP32",
+          "estado": "uso"
+        },
+        {
+          "nombre": "Arduino",
+          "estado": "uso"
+        },
+        {
+          "nombre": "OBD-II",
+          "estado": "uso"
+        },
+        {
+          "nombre": "PLC",
+          "estado": "uso"
+        },
+        {
+          "nombre": "Grafcet",
+          "estado": "uso"
+        },
+        {
+          "nombre": "Ladder",
+          "estado": "uso"
+        }
       ]
     },
     {
       "grupo": "Idiomas",
       "items": [
-        { "nombre": "Español", "estado": "nativo" },
-        { "nombre": "Inglés", "estado": "aprendiendo" }
+        {
+          "nombre": "Español",
+          "estado": "nativo"
+        },
+        {
+          "nombre": "Inglés",
+          "estado": "aprendiendo"
+        }
       ]
     },
     {
       "grupo": "Negocio",
       "items": [
-        { "nombre": "Comercio electrónico", "estado": "uso" }
+        {
+          "nombre": "Comercio electrónico",
+          "estado": "uso"
+        }
       ]
     }
   ],
-
   "estados": {
     "nativo": "Lengua materna",
     "uso": "Lo uso en mis proyectos",

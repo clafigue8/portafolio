@@ -13,6 +13,8 @@ sin instalar nada.
 |---|---|
 | `data/portafolio.json` | **Todo el contenido**: tu perfil, tus proyectos y tus habilidades. Es lo único que necesitas editar. |
 | `assets/proyectos/` | Imágenes de los proyectos (capturas). |
+| `assets/portadas/` | Las portadas animadas: un mini video `.mp4` y su imagen fija `.jpg` por proyecto. |
+| `herramientas/portadas.py` | El programa que hace las portadas animadas a partir de las capturas de `herramientas/capturas/`. |
 | `index.html` | Estructura de la página y el titular de la portada. |
 | `css/estilos.css` | Diseño. Los colores están al inicio, en `:root`. |
 | `js/app.js` | Pinta los proyectos, los filtros, las habilidades, el visor 3D y las animaciones. |
@@ -60,8 +62,27 @@ Librerías que usa (se cargan solas desde jsDelivr): [Three.js](https://threejs.
   `disco`, `codigo`, `circuito` o `sol`.
 - **color**: el color del proyecto, en formato `#RRGGBB`.
 - **demo** y **repo**: enlaces al sitio en vivo y al código. Puedes dejar cualquiera vacío.
+- **portada** (opcional): la ruta de su portada animada sin extensión, por ejemplo
+  `"assets/portadas/mi-nuevo-proyecto"`. Si la tiene, la tarjeta muestra el mini video en lugar
+  de la imagen.
 
 4. Toca **Commit changes**. En un minuto se ve en el sitio.
+
+## Portadas animadas
+
+Cada proyecto tiene un mini video de 4 segundos que se repite: un teléfono o una ventana de
+navegador en 3D con capturas reales del proyecto, sobre un fondo de color en movimiento, todos con la
+misma letra (Bricolage Grotesque). Los videos solo corren mientras la tarjeta se ve en pantalla, y si
+el teléfono tiene activado «reducir movimiento» se queda la imagen fija.
+
+Para hacer o rehacer portadas (necesita Python con Pillow y numpy, y ffmpeg):
+
+1. Pon las capturas del proyecto en `herramientas/capturas/` (de teléfono, unos 500 × 900; de
+   computadora, unos 1280 × 800).
+2. En `herramientas/portadas.py`, agrega el proyecto a `PROYECTOS` con su `id`, el aparato
+   (`telefono` o `navegador`) y los nombres de las capturas.
+3. Corre `python3 herramientas/portadas.py mi-nuevo-proyecto` (sin nombre, rehace todas).
+4. Agrega `"portada": "assets/portadas/mi-nuevo-proyecto"` al proyecto en `data/portafolio.json`.
 
 ## Agregar una habilidad
 

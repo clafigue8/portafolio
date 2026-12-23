@@ -216,6 +216,9 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2
 .tarjeta-plana { position: absolute; inset: 0; }
 .tarjeta-plana img, .tarjeta-plana canvas { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--suave); }
 .tarjeta:hover .tarjeta-plana img, .tarjeta:hover .tarjeta-plana canvas { transform: scale(1.04); }
+.portada-video { display: block; width: 100%; height: 100%; object-fit: cover; background: var(--c-claro, #F4EAFF); transition: transform 1.2s var(--suave); }
+.tarjeta:hover .portada-video { transform: scale(1.03); }
+.tarjeta-medio:has(.portada-video) .insignia { top: auto; bottom: 14px; left: auto; right: 14px; }
 
 .insignia {
   position: absolute; top: 14px; left: 14px; z-index: 2;

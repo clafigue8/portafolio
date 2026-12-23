@@ -87,17 +87,24 @@ function tarjeta(p) {
   art.style.setProperty('--c-texto', mezcla(p.color, 0.28, false));
 
   const titulo = esc(p.nombre);
-  const medioInterno = p.imagen
-    ? `<img src="${esc(p.imagen)}" alt="Vista de ${titulo}" loading="lazy" decoding="async">`
-    : '';
+  // Portada: mini video 3D si existe; si no, la imagen o un cartel dibujado.
+  const medioInterno = p.portada
+    ? `<video class="portada-video" muted loop playsinline preload="none" poster="${esc(p.portada)}.jpg" aria-label="Portada animada de ${titulo}"><source src="${esc(p.portada)}.mp4" type="video/mp4"></video>`
+    : p.imagen
+      ? `<img src="${esc(p.imagen)}" alt="Vista de ${titulo}" loading="lazy" decoding="async">`
+      : '';
+  const caja = p.portada ? 'tarjeta-plana' : (p.interactivo ? 'tarjeta-3d' : 'tarjeta-plana');
+  const enlace = p.demo || p.repo;
   const medio = p.interactivo
     ? `<div class="tarjeta-medio" data-abrir role="button" tabindex="0" aria-label="Probar ${titulo} en 3D">
          <span class="insignia"><i>3D</i>Interactivo</span>
-         <div class="tarjeta-3d">${medioInterno}</div>
+         <div class="${caja}">${medioInterno}</div>
        </div>`
-    : `<a class="tarjeta-medio" href="${esc(p.demo || p.repo || '#')}" target="_blank" rel="noopener" aria-label="Abrir ${titulo}">
-         <div class="tarjeta-plana">${medioInterno}</div>
-       </a>`;
+    : enlace
+      ? `<a class="tarjeta-medio" href="${esc(enlace)}" target="_blank" rel="noopener" aria-label="Abrir ${titulo}">
+           <div class="${caja}">${medioInterno}</div>
+         </a>`
+      : `<div class="tarjeta-medio"><div class="${caja}">${medioInterno}</div></div>`;
 
   const detalles = (p.detalles || []).length
     ? `<ul class="tarjeta-detalles">${p.detalles.map(d => `<li>${esc(d)}</li>`).join('')}</ul>` : '';
@@ -119,7 +126,7 @@ function tarjeta(p) {
       <div class="tarjeta-acciones">${acciones.join('')}</div>
     </div>`;
 
-  if (!p.imagen) {
+  if (!p.imagen && !p.portada) {
     const lienzo = dibujarCartel(p, { ancho: 960, alto: 600, conTitulo: false });
     lienzo.setAttribute('role', 'img');
     lienzo.setAttribute('aria-label', `Portada de ${p.nombre}`);
@@ -130,8 +137,23 @@ function tarjeta(p) {
     b.addEventListener('click', () => abrirVisor(p));
     b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrirVisor(p); } });
   });
-  if (p.interactivo && !tactil) inclinarConPuntero($('.tarjeta-medio', art));
+  if (p.interactivo && !p.portada && !tactil) inclinarConPuntero($('.tarjeta-medio', art));
+  const video = $('.portada-video', art);
+  if (video) observarVideo(video);
   return art;
+}
+
+// Los mini videos solo corren mientras se ven; con movimiento reducido se queda la imagen fija.
+let vigiaVideos = null;
+function observarVideo(video) {
+  if (reducir || !('IntersectionObserver' in window)) return;
+  vigiaVideos ??= new IntersectionObserver(entradas => {
+    entradas.forEach(e => {
+      if (e.isIntersecting) e.target.play().catch(() => {});
+      else e.target.pause();
+    });
+  }, { threshold: 0.35 });
+  vigiaVideos.observe(video);
 }
 
 function inclinarConPuntero(medio) {
@@ -420,8 +442,9 @@ async function prepararGaleria() {
   const nombre = $('#escena-nombre');
   const respaldo = () => {
     escena.classList.add('sin-3d');
-    const conImagen = proyectos.filter(p => p.imagen).slice(0, 4);
-    escena.insertAdjacentHTML('beforeend', `<div class="escena-respaldo">${conImagen.map(p => `<img src="${esc(p.imagen)}" alt="${esc(p.nombre)}">`).join('')}</div>`);
+    const foto = p => p.portada ? p.portada + '.jpg' : p.imagen;
+    const conImagen = proyectos.filter(foto).slice(0, 4);
+    escena.insertAdjacentHTML('beforeend', `<div class="escena-respaldo">${conImagen.map(p => `<img src="${esc(foto(p))}" alt="${esc(p.nombre)}">`).join('')}</div>`);
   };
   if (!lista.length) { respaldo(); return; }
   try {

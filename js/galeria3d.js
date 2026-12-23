@@ -34,8 +34,10 @@ export async function crearGaleria({ canvas, proyectos, alElegir, alCambiar }) {
   for (let i = 0; i < n; i++) {
     const p = proyectos[i];
     let img = null;
-    if (p.imagen) { try { img = await cargarImagen(p.imagen); } catch { img = null; } }
-    const cartel = dibujarCartel(p, { ancho: 1024, alto: 640, img, redondeo: 40, conTitulo: true });
+    const foto = p.portada ? p.portada + '.jpg' : p.imagen;
+    if (foto) { try { img = await cargarImagen(foto); } catch { img = null; } }
+    // La portada ya trae su título; las demás imágenes lo reciben dibujado.
+    const cartel = dibujarCartel(p, { ancho: 1024, alto: 640, img, redondeo: 40, conTitulo: !(p.portada && img) });
     const tex = new THREE.CanvasTexture(cartel);
     tex.colorSpace = THREE.SRGBColorSpace;
     tex.anisotropy = maxAniso;
