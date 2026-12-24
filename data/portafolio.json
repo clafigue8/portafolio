@@ -100,8 +100,10 @@
         "Patio completo en 3D: pararrayos, transformadores de potencial y de corriente, seccionadores, interruptores, transformador de potencia con corte del núcleo, barras, malla de tierra y blindaje",
         "Cortocircuito trifásico y a tierra con componentes simétricas, relés 50/51 y 50N/51N con curva IEC, recierre 79 y diferencial 87T",
         "Escenarios de hora pico, falla temporal y permanente, tormenta eléctrica con y sin pararrayos y maniobra de mantenimiento",
-        "Cotización: la lista de equipos sale de la configuración; precios y marcas se escriben o se pegan de una cotización, y se descarga en CSV",
-        "Lector de diagramas unifilares en el navegador, con OCR para fotos y PDF escaneados"
+        "Cotización: la lista de equipos sale de la configuración; precios y marcas se escriben o se pegan de una cotización, y se descarga en .xlsx con fórmulas o en CSV",
+        "Proyecto: coordinación de protecciones con curvas de tiempo contra corriente, contingencias N-1, ruta de la línea sobre el mapa, flecha de un vano y cronograma de obra",
+        "Lector de diagramas unifilares en el navegador, con OCR para fotos y PDF escaneados",
+        "A escala real: recorrido a pie en tercera persona, medición, cotas con alturas de seguridad, plano de planta y modelo 3D para descargar"
       ],
       "tecnologias": [
         "JavaScript",
