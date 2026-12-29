@@ -414,6 +414,33 @@
       "demo": "https://clafigue8.github.io/Control-de-M-quinas-IE-812-UNAH/guia-ejercicios/",
       "repo": "https://github.com/clafigue8/Control-de-M-quinas-IE-812-UNAH",
       "portada": "assets/portadas/guia-plc"
+    },
+    {
+      "id": "calculadora-pro",
+      "nombre": "Calculadora pro",
+      "categoria": "Ingeniería",
+      "interactivo": true,
+      "destacado": false,
+      "anio": 2026,
+      "resumen": "Calculadora científica para ingeniería que se instala en el iPhone como app: escribes fracciones y ecuaciones como en papel, y resuelve polinomios, matrices, circuitos por mallas y nodos, métodos numéricos y física.",
+      "detalles": [
+        "Modo normal con resultados exactos, complejos en forma rectangular y polar, integrales, derivadas y sumatorias",
+        "Circuitos DC y AC: plantea el sistema y da corriente, voltaje y potencia de cada elemento",
+        "Gráficas 2D y superficies 3D, y temas de colores que se guardan"
+      ],
+      "tecnologias": [
+        "JavaScript",
+        "math.js",
+        "PWA",
+        "Métodos numéricos",
+        "Análisis de circuitos"
+      ],
+      "imagen": "",
+      "motivo": "circuito",
+      "color": "#3A86E0",
+      "demo": "https://clafigue8.github.io/calculadora-pro/",
+      "repo": "https://github.com/clafigue8/calculadora-pro",
+      "portada": "assets/portadas/calculadora-pro"
     }
   ],
   "habilidades": [
