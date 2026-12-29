@@ -8,8 +8,8 @@
     "estudios": [
       {
         "titulo": "Generative AI Leader de Google",
-        "lugar": "Ruta de IA del programa Talent Up",
-        "estado": "En curso"
+        "lugar": "Constancia del programa Talent Up Honduras (DIGER y CNI) · 8 horas",
+        "estado": "Terminado · 2026"
       }
     ],
     "enlaces": [
@@ -251,6 +251,30 @@
       "demo": "https://clafigue8.github.io/InglesTest/",
       "repo": "https://github.com/clafigue8/InglesTest",
       "portada": "assets/portadas/learningall"
+    },
+    {
+      "id": "ruta-profesional",
+      "nombre": "Mi ruta profesional",
+      "categoria": "Aprendizaje",
+      "interactivo": false,
+      "destacado": false,
+      "anio": 2026,
+      "resumen": "Mi plan de carrera en machine learning, IA, telecomunicaciones y energía fotovoltaica: cursos gratuitos ordenados por fases, con su estado y mi avance.",
+      "detalles": [
+        "Cinco fases, de Python y matemáticas a la IA generativa, MLOps y la investigación",
+        "Base de datos de 38 cursos en CSV y un programa en Python que muestra mi avance por rama",
+        "Biblioteca de libros y enlaces gratuitos, plan de becas y bitácora de cada sesión"
+      ],
+      "tecnologias": [
+        "Python",
+        "Git y GitHub"
+      ],
+      "imagen": "",
+      "motivo": "letras",
+      "color": "#0EA5A4",
+      "demo": "",
+      "repo": "https://github.com/clafigue8/ruta-profesional",
+      "portada": "assets/portadas/ruta-profesional"
     },
     {
       "id": "traductor-tecnico",

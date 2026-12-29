@@ -97,7 +97,7 @@ botón, y un círculo marca dónde se tocó. Los videos solo corren mientras la 
 pantalla. En la galería 3D de arriba, el proyecto que queda de frente también muestra su video.
 
 La portada de la investigación de machine learning es una ilustración con sus cifras, porque no
-tiene sitio público.
+tiene sitio público. La de la ruta profesional también es una ilustración, con sus fases y cifras.
 
 Las de las simulaciones 3D, la subestación eléctrica y el mapa 3D de Tegucigalpa son grabaciones
 cuadro por cuadro del sitio funcionando en un navegador, porque sus escenas 3D se mueven solas: el

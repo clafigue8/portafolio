@@ -58,6 +58,8 @@ GUIONES = {
 RECORRIDOS = {
     # la investigación no tiene sitio público: es una ilustración con sus cifras
     "investigacion-ml-fv": {"imagen": "@investigacion", "desde": (0.38, 0.52, 1.12), "hasta": (0.62, 0.52, 1.12)},
+    # la ruta profesional es un repositorio de planes y cursos: también es una ilustración
+    "ruta-profesional": {"imagen": "@ruta", "desde": (0.38, 0.52, 1.12), "hasta": (0.62, 0.52, 1.12)},
 }
 
 
@@ -98,6 +100,44 @@ def pantalla_investigacion():
     d.line((96, 712, 712, 712), fill=(220, 205, 235), width=3)
     d.line((96, 712, 96, 250), fill=(220, 205, 235), width=3)
     tarjetas = [("0.976", "R² del modelo k-NN", (139, 63, 217)), ("97.6 %", "exactitud del random forest", (236, 76, 149)), ("2,100", "simulaciones de entrenamiento", (242, 163, 58))]
+    y = 170
+    for valor, texto, c in tarjetas:
+        d.rounded_rectangle((780, y, 1216, y + 174), 28, fill=(255, 255, 255), outline=(233, 220, 245), width=2)
+        d.rounded_rectangle((780, y, 796, y + 174), 8, fill=c)
+        d.text((826, y + 30), valor, font=num, fill=c)
+        d.text((828, y + 112), texto, font=sub, fill=(87, 66, 95))
+        y += 198
+    return im
+
+
+def pantalla_ruta():
+    """Pantalla ilustrativa de la ruta profesional: las fases del plan y sus cifras."""
+    W, H = 1280, 800
+    im = Image.new("RGB", (W, H), (251, 246, 255))
+    d = ImageDraw.Draw(im)
+    titulo = fuente("Bricolage-ExtraBold.ttf", 46)
+    sub = fuente("Bricolage-SemiBold.ttf", 24)
+    peq = fuente("Bricolage-SemiBold.ttf", 21)
+    num = fuente("Bricolage-ExtraBold.ttf", 58)
+    d.text((64, 50), "Mi ruta profesional", font=titulo, fill=TINTA)
+    d.text((64, 110), "ML · IA · Telecomunicaciones · Fotovoltaica", font=sub, fill=(87, 66, 95))
+    d.rounded_rectangle((64, 170, 740, 740), 28, fill=(255, 255, 255), outline=(233, 220, 245), width=2)
+    fases = [
+        ("Fase 0", "Python, matemáticas e inglés", (14, 165, 164)),
+        ("Fase 1", "Primeros modelos de ML y redes", (139, 63, 217)),
+        ("Fase 2", "Deep learning y 5G", (236, 76, 149)),
+        ("Fase 3", "IA generativa y MLOps", (242, 163, 58)),
+        ("Fase 4", "Certificaciones", (34, 17, 45)),
+    ]
+    x0, y = 132, 222
+    d.line((x0, y, x0, y + 4 * 116), fill=(220, 205, 235), width=6)
+    for nombre, texto, c in fases:
+        d.ellipse((x0 - 20, y - 20, x0 + 20, y + 20), fill=c)
+        d.ellipse((x0 - 8, y - 8, x0 + 8, y + 8), fill=(255, 255, 255))
+        d.text((x0 + 44, y - 32), nombre, font=sub, fill=c)
+        d.text((x0 + 44, y + 2), texto, font=peq, fill=(87, 66, 95))
+        y += 116
+    tarjetas = [("38", "cursos gratuitos", (139, 63, 217)), ("6", "ramas de estudio", (236, 76, 149)), ("5", "fases con metas", (14, 165, 164))]
     y = 170
     for valor, texto, c in tarjetas:
         d.rounded_rectangle((780, y, 1216, y + 174), 28, fill=(255, 255, 255), outline=(233, 220, 245), width=2)
@@ -197,7 +237,12 @@ def cuadros_guion(id_):
 def cuadros_recorrido(id_):
     conf = RECORRIDOS[id_]
     fuente_img = conf["imagen"]
-    im = pantalla_investigacion() if fuente_img == "@investigacion" else Image.open(RAIZ / "herramientas" / fuente_img)
+    if fuente_img == "@investigacion":
+        im = pantalla_investigacion()
+    elif fuente_img == "@ruta":
+        im = pantalla_ruta()
+    else:
+        im = Image.open(RAIZ / "herramientas" / fuente_img)
     im = a_16x10(im)
     total = int(6 * FPS)
     (x1, y1, z1), (x2, y2, z2) = conf["desde"], conf["hasta"]
