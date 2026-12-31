@@ -53,7 +53,7 @@ GUIONES = {
     "glowin": ["01", ("02", "fundido", (639, 670)), ("03", "scroll"), ("04", "fundido", (437, 560))],
     "guia-plc": ["01", ("02", "fundido", (120, 486)), ("03", "scroll")],
     "calculadora-pro": ["01", ("02", "scroll"), ("03", "fundido", (464, 141)), ("04", "fundido", (640, 469)), ("05", "fundido"), ("06", "fundido"), ("07", "scroll")],
-    "mirador": ["01", ("02", "scroll"), ("03", "fundido", (1060, 140)), ("04", "fundido", (1016, 540)), ("05", "scroll"), ("06", "fundido", (225, 83)), ("07", "fundido", (322, 83)), ("08", "fundido", (409, 83))],
+    "mirador": ["01", ("02", "scroll"), ("03", "fundido", (776, 457)), ("04", "fundido", (632, 600)), ("05", "scroll"), ("06", "fundido", (201, 83)), ("07", "fundido", (308, 83)), ("08", "fundido", (405, 83)), ("09", "fundido", (491, 83))],
     "corriente": ["01", ("02", "fundido", (640, 243)), ("03", "fundido", (372, 20)), ("04", "fundido", (640, 391)), ("05", "fundido", (156, 665)), ("06", "fundido"), ("07", "fundido", (168, 466)), ("08", "fundido")],
 }
 
