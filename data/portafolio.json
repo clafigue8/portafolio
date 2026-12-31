@@ -451,9 +451,9 @@
       "anio": 2026,
       "resumen": "Enciclopedia interactiva en español, inspirada en las enciclopedias multimedia de antes: historia, personajes, países, ciencia, naturaleza, tecnología, cuentos y arte en un solo lugar.",
       "detalles": [
-        "37 artículos en 8 temas, cada uno con su ilustración, datos clave, fechas y una pregunta para ponerse a prueba.",
-        "Línea de tiempo desplegable con 154 momentos, de la escritura en 3200 a.C. a la inteligencia artificial; 25 de ellos muestran las distintas posturas de un debate.",
-        "Mapa del mundo con los lugares de cada artículo, cuestionario al azar, buscador y favoritos; se instala como app en el celular."
+        "78 artículos en 8 temas, escritos a fondo y con sus fuentes consultadas, cada uno con su ilustración, datos clave, fechas y una pregunta para ponerse a prueba.",
+        "Línea de tiempo desplegable con 325 momentos, del Big Bang a la inteligencia artificial; 28 de ellos muestran las distintas posturas de un debate.",
+        "Mapa del mundo con los lugares de cada artículo, tema al azar, cuestionario, buscador y favoritos; se instala como app en el celular."
       ],
       "tecnologias": [
         "JavaScript",
