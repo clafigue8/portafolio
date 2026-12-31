@@ -64,3 +64,11 @@ test('hay enlace para saltar al contenido y el texto está escapado', () => {
 test('rellenar avisa si falta el contenedor', () => {
   assert.throws(() => rellenar('<div></div>', 'no-existe', 'x'), /no-existe/);
 });
+
+test('las tarjetas solo tienen los botones «Previsualizar 3D» y «Sitio», sin enlace al código', () => {
+  const rejilla = html.match(/<article class="tarjeta[\s\S]*<\/article>/)[0];
+  const botones = [...rejilla.matchAll(/<(a|button) class="boton-peq[^>]*>([\s\S]*?)<\/\1>/g)]
+    .map(m => m[2].replace(/<[^>]+>/g, '').trim());
+  assert.deepEqual([...new Set(botones)].sort(), ['Previsualizar 3D', 'Sitio']);
+  for (const p of datos.proyectos) if (p.repo) assert.ok(!rejilla.includes(`href="${p.repo}"`), p.id);
+});

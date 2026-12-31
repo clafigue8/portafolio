@@ -68,7 +68,7 @@ Librerías que usa, guardadas en `vendor/` (no se descargan de otro servidor):
 ```
 
 - **id**: una palabra sin espacios ni tildes, distinta para cada proyecto.
-- **interactivo**: `true` para que salga en la galería 3D y tenga el botón «Probar en 3D».
+- **interactivo**: `true` para que salga en la galería 3D y tenga el botón «Previsualizar 3D».
 - **destacado**: `true` para que la tarjeta salga más grande.
 - **categoria**: usa una de la lista `"categorias"` o escribe una nueva (se agrega sola a los filtros).
 - **tecnologias**: si escribes el nombre igual que una habilidad, la habilidad cuenta ese proyecto
@@ -78,7 +78,8 @@ Librerías que usa, guardadas en `vendor/` (no se descargan de otro servidor):
   portada con el color y el **motivo** que elijas: `ondas`, `medidor`, `letras`, `burbujas`,
   `disco`, `codigo`, `circuito` o `sol`.
 - **color**: el color del proyecto, en formato `#RRGGBB`.
-- **demo** y **repo**: enlaces al sitio en vivo y al código. Puedes dejar cualquiera vacío.
+- **demo** y **repo**: enlaces al sitio en vivo y al código. Puedes dejar cualquiera vacío. La tarjeta
+  solo muestra el botón «Sitio»; el enlace al código no aparece en la página.
 - **portada** (opcional): la ruta de su portada animada sin extensión, por ejemplo
   `"assets/portadas/mi-nuevo-proyecto"`. Si la tiene, la tarjeta muestra la grabación en lugar
   de la imagen.

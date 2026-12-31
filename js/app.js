@@ -5,7 +5,7 @@ import { esc, urlSegura } from './utilidades.js';
 import {
   ICONO, usa, htmlTarjeta, htmlFiltros, htmlLeyenda, htmlBento, htmlCinta,
   cifras, htmlEstudios, htmlContacto, iniciales
-} from './plantillas.js';
+} from './plantillas.js?v=20261231';
 import { abrirDialogo, cerrarDialogo } from './dialogo.js';
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -209,15 +209,15 @@ function pintarCifras(datos) {
 let enfoqueAntesElegir = null;
 function elegirAccion(p) {
   const demo = urlSegura(p.demo);
-  if (!demo) { const repo = urlSegura(p.repo); if (repo) window.open(repo, '_blank', 'noopener'); return; }
+  if (!demo) return;
   enfoqueAntesElegir = document.activeElement;
   $('#elegir-titulo').textContent = p.nombre;
   const sim = $('#elegir-simulacion');
-  sim.innerHTML = `${ICONO.cubo}${p.interactivo ? 'Ver simulación en 3D' : 'Ver vista previa'}`;
+  sim.innerHTML = `${ICONO.cubo}Previsualizar 3D`;
   sim.onclick = () => { cerrarElegir(false); abrirVisor(p); };
   const ir = $('#elegir-sitio');
   ir.href = demo;
-  ir.innerHTML = `Ir al sitio${ICONO.flecha}`;
+  ir.innerHTML = `Sitio${ICONO.flecha}`;
   ir.onclick = () => cerrarElegir(false);
   abrirDialogo($('#elegir'));
   if (M) M.animate('.elegir-caja', { opacity: [0, 1], transform: ['translateY(24px)', 'translateY(0px)'] }, { duration: 0.35, ease: SUAVE });

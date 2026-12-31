@@ -8,7 +8,6 @@ import { esc, urlSegura, correoSeguro, clave, mezcla, aCss, textoLegible } from 
 
 export const ICONO = {
   flecha: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>',
-  codigo: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>',
   cubo: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></svg>',
   cerrar: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>'
 };
@@ -19,7 +18,7 @@ export const usa = (p, tec) => (p.tecnologias || []).some(t => clave(t) === clav
 // ---------- proyectos ----------
 export function htmlTarjeta(p) {
   const titulo = esc(p.nombre);
-  const demo = urlSegura(p.demo), repo = urlSegura(p.repo);
+  const demo = urlSegura(p.demo);
   const imagen = urlSegura(p.imagen), portada = urlSegura(p.portada);
   const estilo = `--c: ${esc(p.color || '#8B3FD9')}; --c-claro: ${mezcla(p.color, 0.86)}; --c-texto: ${aCss(textoLegible(p.color))}`;
 
@@ -30,7 +29,7 @@ export function htmlTarjeta(p) {
       ? `<img src="${esc(imagen)}" alt="Vista de ${titulo}" loading="lazy" decoding="async">`
       : '';
   const caja = portada ? 'tarjeta-plana' : (p.interactivo ? 'tarjeta-3d' : 'tarjeta-plana');
-  const medio = (demo || repo)
+  const medio = demo
     ? `<div class="tarjeta-medio" data-elegir role="button" tabindex="0" aria-label="Opciones de ${titulo}">
          ${p.interactivo ? '<span class="insignia"><i>3D</i>Interactivo</span>' : ''}
          <div class="${caja}">${medioInterno}</div>
@@ -41,10 +40,10 @@ export function htmlTarjeta(p) {
     ? `<ul class="tarjeta-detalles">${p.detalles.map(d => `<li>${esc(d)}</li>`).join('')}</ul>` : '';
   const chips = (p.tecnologias || []).map(t => `<span class="chip">${esc(t)}</span>`).join('');
 
+  // Solo dos botones: la vista previa y el sitio. El repositorio (p.repo) no se enlaza en la tarjeta.
   const acciones = [];
-  if (p.interactivo && demo) acciones.push(`<button class="boton-peq lleno" type="button" data-abrir>${ICONO.cubo}Probar en 3D</button>`);
-  if (demo) acciones.push(`<a class="boton-peq borde" href="${esc(demo)}" target="_blank" rel="noopener">${p.interactivo ? 'Sitio' : 'Visitar'}${ICONO.flecha}</a>`);
-  if (repo) acciones.push(`<a class="boton-peq borde" href="${esc(repo)}" target="_blank" rel="noopener">${ICONO.codigo}Código</a>`);
+  if (p.interactivo && demo) acciones.push(`<button class="boton-peq lleno" type="button" data-abrir>${ICONO.cubo}Previsualizar 3D</button>`);
+  if (demo) acciones.push(`<a class="boton-peq borde" href="${esc(demo)}" target="_blank" rel="noopener">Sitio${ICONO.flecha}</a>`);
 
   return `<article class="tarjeta${p.destacado ? ' destacada' : ''}" data-id="${esc(p.id)}" style="${estilo}">
     ${medio}
