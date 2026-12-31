@@ -467,6 +467,33 @@
       "demo": "https://clafigue8.github.io/mirador/",
       "repo": "https://github.com/clafigue8/mirador",
       "portada": "assets/portadas/mirador"
+    },
+    {
+      "id": "corriente",
+      "nombre": "Corriente",
+      "categoria": "Aprendizaje",
+      "interactivo": true,
+      "destacado": false,
+      "anio": 2026,
+      "resumen": "Mi página para aprender a programar desde cero y correr programas en el celular, sin crear cuentas: corre Python, SQL, HTML con CSS, JavaScript, TypeScript y React en el mismo navegador.",
+      "detalles": [
+        "16 lecciones de Python en español, con ejemplos que se corren ahí mismo y ejercicios que se revisan solos y dan pistas",
+        "9 retos, varios de electricidad y energía solar, y cada error explicado en español junto al mensaje original",
+        "Revisa el código mientras se escribe, muestra cómo quedaría la línea y sigue funcionando sin internet después de la primera visita"
+      ],
+      "tecnologias": [
+        "JavaScript",
+        "Python",
+        "Pyodide",
+        "SQL",
+        "PWA"
+      ],
+      "imagen": "",
+      "motivo": "codigo",
+      "color": "#E8613C",
+      "demo": "https://clafigue8.github.io/corriente/",
+      "repo": "https://github.com/clafigue8/corriente",
+      "portada": "assets/portadas/corriente"
     }
   ],
   "habilidades": [

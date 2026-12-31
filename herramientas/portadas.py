@@ -54,6 +54,7 @@ GUIONES = {
     "guia-plc": ["01", ("02", "fundido", (120, 486)), ("03", "scroll")],
     "calculadora-pro": ["01", ("02", "scroll"), ("03", "fundido", (464, 141)), ("04", "fundido", (640, 469)), ("05", "fundido"), ("06", "fundido"), ("07", "scroll")],
     "mirador": ["01", ("02", "scroll"), ("03", "fundido", (860, 260)), ("04", "scroll"), ("05", "fundido", (232, 83)), ("06", "fundido", (322, 83)), ("07", "fundido", (409, 83))],
+    "corriente": ["01", ("02", "fundido", (640, 243)), ("03", "fundido", (372, 20)), ("04", "fundido", (640, 391)), ("05", "fundido", (156, 665)), ("06", "fundido"), ("07", "fundido", (168, 466)), ("08", "fundido")],
 }
 
 # Proyectos con una sola imagen: la cámara recorre la imagen ida y vuelta.
